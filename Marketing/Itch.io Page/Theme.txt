@@ -1,0 +1,9 @@
+BG (page): #000000
+BG 2 (column): #020a02
+Text: #d6ffd0
+Link: #39ff14
+Button: #39ff14 / text #001a00
+Font: Lato, Large
+Headings font: Kanit (bold)
+Banner: Header.png
+Background: Background.png (cover, no repeat, fixed)
