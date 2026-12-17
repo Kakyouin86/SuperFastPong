@@ -1,65 +1,214 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// The ball. It starts in a random diagonal and speeds up on every bounce (Difficulty Multiplier): a wall flips its
+/// vertical direction, a paddle its horizontal one. Its collider is a trigger, so the bounces are done here, not by
+/// the physics. GameController spawns it, scores the point when it leaves the field and spawns the next one.
+/// (2026-12-17 #PONG-FASTBALL1) Fast Ball Guard (SuperFastPongSettings): before every physics step the ball follows its
+/// own path for that step and bounces on every wall or paddle it reaches in it, even two or more in one step (a corner).
+/// Without it a fast ball (it moves further in one step than a paddle is wide from about 10 bounces on) went through
+/// paddles and walls.
+/// </summary>
 public class Ball : MonoBehaviour
 {
+	[Tooltip("Every bounce multiplies the ball's speed by this (1.3 = 30% faster per bounce, on both axes). 1 = the speed never changes. "
+		+ "The cheat panel's \"Speed-up: OFF\" counts it as 1.")]
 	public float difficultyMultiplier = 1.3f;
 	//public float speed = 1f;
+	[Tooltip("Horizontal start speed (world units per second): a random value between Min and Max, to the left or right at random.")]
 	public float minXSpeed = 0.8f;
-    public float maxXSpeed = 1.2f;
-    public float minYSpeed = 0.8f;
-    public float maxYSpeed = 1.2f;
-    private Rigidbody2D ballRigidbody;
+	[Tooltip("Horizontal start speed: the top of the random range (see Min X Speed).")]
+	public float maxXSpeed = 1.2f;
+	[Tooltip("Vertical start speed (world units per second): a random value between Min and Max, up or down at random.")]
+	public float minYSpeed = 0.8f;
+	[Tooltip("Vertical start speed: the top of the random range (see Min Y Speed).")]
+	public float maxYSpeed = 1.2f;
 
+	// More bounces than this in one physics step (a ball crossing the whole field several times in 0.02 s) and the ball
+	// stops where the last one left it for that step instead of going on without looking.
+	private const int MaxHitsPerStep = 8;
 
-    // Start is called before the first frame update
-    void Start()
-    {
-		ballRigidbody = GetComponent<Rigidbody2D>();
-		ballRigidbody.velocity = new Vector2(Random.Range(minXSpeed, maxXSpeed) * (Random.value > 0.5f ? 1 : -1), Random.Range(minYSpeed, maxYSpeed)*(Random.value>0.5f ? 1: -1));
+	private Rigidbody2D ballRigidbody;
+	private BoxCollider2D ballCollider;
+	private AudioSource bounceSound;
+	private int bounces;
+	private ContactFilter2D solidOnly;
+	private readonly RaycastHit2D[] sweepHits = new RaycastHit2D[8];
 
-    }
+	/// <summary>Bounces since this ball was served (diagnostics: written with every point).</summary>
+	public int Bounces { get { return bounces; } }
 
-	// Update is called once per frame
-	void Update()
+	/// <summary>The ball's velocity now, in world units per second.</summary>
+	public Vector2 Velocity { get { return ballRigidbody != null ? ballRigidbody.velocity : Vector2.zero; } }
+
+	/// <summary>The ball's speed now, in world units per second.</summary>
+	public float Speed { get { return ballRigidbody != null ? ballRigidbody.velocity.magnitude : 0f; } }
+
+	private void Awake()
 	{
+		ballRigidbody = GetComponent<Rigidbody2D>();
+		ballCollider = GetComponent<BoxCollider2D>();
+		bounceSound = GetComponent<AudioSource>();
+		// Walls and paddles are solid colliders; triggers (this ball, a ball that was not destroyed yet) are skipped.
+		solidOnly = new ContactFilter2D();
+		solidOnly.NoFilter();
+		solidOnly.useTriggers = false;
+	}
 
+	void Start()
+	{
+		ballRigidbody.velocity = new Vector2(Random.Range(minXSpeed, maxXSpeed) * (Random.value > 0.5f ? 1 : -1), Random.Range(minYSpeed, maxYSpeed) * (Random.value > 0.5f ? 1 : -1));
+		GameDiagnostics.Event("Ball", "Served: velocity (" + ballRigidbody.velocity.x.ToString("0.00") + ", " + ballRigidbody.velocity.y.ToString("0.00") + ")", this);
+	}
+
+	/// <summary>(#PONG-FASTBALL1) The ball's path for the coming physics step, followed by hand: every wall or paddle it
+	/// reaches on the way bounces it (same bounce as the trigger's), and the ball is placed so that the physics step
+	/// ends it exactly where that path ends. With no wall or paddle on the way nothing changes.</summary>
+	private void FixedUpdate()
+	{
+		if (!SuperFastPongSettings.FastBallGuardOn || ballCollider == null)
+			return;
+		Vector2 velocity = ballRigidbody.velocity;
+		if (velocity.sqrMagnitude <= 0f)
+			return;
+
+		float step = Time.fixedDeltaTime;
+		float startSpeed = velocity.magnitude;
+		Vector2 size = Vector2.Scale(ballCollider.size, (Vector2)transform.lossyScale);
+		Vector2 centre = ballRigidbody.position + ballCollider.offset;
+		float timeLeft = step;
+		int hits = 0;
+		string hitNames = "";
+
+		float elapsed = 0f;   // time of this step already followed
+		while (hits < MaxHitsPerStep && timeLeft > 0f)
+		{
+			// The first wall or paddle on the way: walls stand still, paddles move during the step (their own velocity),
+			// so each paddle is looked for along the ball's path as seen from that paddle.
+			float firstTime = float.MaxValue;
+			Collider2D first = null;
+			FindFirstHit(centre, velocity, Vector2.zero, timeLeft, "Limit", null, ref firstTime, ref first);
+			Rigidbody2D[] paddles = Paddles();
+			for (int i = 0; i < paddles.Length; i++)
+			{
+				if (paddles[i] == null) continue;
+				Vector2 paddleVelocity = paddles[i].velocity;
+				// The paddle has moved by paddleVelocity * elapsed since the step began: the same as the ball moved back.
+				FindFirstHit(centre - paddleVelocity * elapsed, velocity, paddleVelocity, timeLeft, "Paddle", paddles[i], ref firstTime, ref first);
+			}
+			if (first == null)
+				break;
+
+			centre += velocity * firstTime;
+			timeLeft -= firstTime;
+			elapsed += firstTime;
+			velocity = Bounced(first, velocity);
+			hits++;
+			hitNames += (hitNames.Length > 0 ? " + " : "") + first.name;
+		}
+		if (hits == 0)
+			return;
+
+		// Too many bounces in one step: the ball waits where the last one left it until the next step.
+		Vector2 end = hits >= MaxHitsPerStep && timeLeft > 0f ? centre : centre + velocity * Mathf.Max(timeLeft, 0f);
+		// The physics step moves the ball by velocity * step (no drag, no gravity): start it that much before the end.
+		ballRigidbody.velocity = velocity;
+		ballRigidbody.position = end - velocity * step - ballCollider.offset;
+		bounces += hits;
+		if (bounceSound != null)
+			bounceSound.Play();
+
+		// Logged only when the trigger alone could have missed it: the ball moves further in one step than its own size,
+		// or it bounced more than once in the step.
+		float stepDistance = startSpeed * step;
+		if (hits > 1 || stepDistance > Mathf.Min(size.x, size.y))
+			GameDiagnostics.Event("Ball", "Fast Ball Guard: " + hits + " hit(s) in one step (" + hitNames + ") at " + startSpeed.ToString("0.0")
+				+ " u/s (" + stepDistance.ToString("0.00") + " u per step, the ball is " + size.x.ToString("0.00") + " u)", this);
+	}
+
+	/// <summary>Casts the ball's box from <paramref name="origin"/> along its velocity relative to a body that moves with
+	/// <paramref name="otherVelocity"/>, for <paramref name="timeLeft"/> seconds. The nearest hit on a collider with
+	/// <paramref name="tag"/> (and of <paramref name="only"/> when given) that the ball moves towards, sooner than
+	/// <paramref name="firstTime"/>, becomes the new first hit.</summary>
+	private void FindFirstHit(Vector2 origin, Vector2 velocity, Vector2 otherVelocity, float timeLeft, string tag, Rigidbody2D only,
+		ref float firstTime, ref Collider2D first)
+	{
+		Vector2 relative = velocity - otherVelocity;
+		float speed = relative.magnitude;
+		if (speed <= 0f)
+			return;
+		Vector2 size = Vector2.Scale(ballCollider.size, (Vector2)transform.lossyScale);
+		int count = Physics2D.BoxCast(origin, size, 0f, relative / speed, solidOnly, sweepHits, speed * timeLeft);
+		for (int i = 0; i < count; i++)
+		{
+			Collider2D other = sweepHits[i].collider;
+			if (other == null || other == ballCollider || !other.CompareTag(tag))
+				continue;
+			if (only != null && other.attachedRigidbody != only)
+				continue;
+			if (!MovingTowards(other, origin, velocity))
+				continue;
+			float time = sweepHits[i].distance / speed;
+			if (time < firstTime)
+			{
+				firstTime = time;
+				first = other;
+			}
+		}
+	}
+
+	private Rigidbody2D[] paddleBodies;
+
+	/// <summary>The paddles' bodies (objects tagged Paddle), found once per ball.</summary>
+	private Rigidbody2D[] Paddles()
+	{
+		if (paddleBodies == null)
+		{
+			GameObject[] found = GameObject.FindGameObjectsWithTag("Paddle");
+			paddleBodies = new Rigidbody2D[found.Length];
+			for (int i = 0; i < found.Length; i++)
+				paddleBodies[i] = found[i].GetComponent<Rigidbody2D>();
+		}
+		return paddleBodies;
 	}
 
 	void OnTriggerEnter2D(Collider2D otherCollider)
 	{
-		if (otherCollider.tag == "Limit")
-        {
-			GetComponent<AudioSource>().Play();
+		if (!IsBounceTarget(otherCollider))
+			return;
+		Vector2 velocity = ballRigidbody.velocity;
+		// Only when the ball moves towards it, so the trigger and the guard never bounce the same hit twice.
+		if (!MovingTowards(otherCollider, transform.position, velocity))
+			return;
+		ballRigidbody.velocity = Bounced(otherCollider, velocity);
+		bounces++;
+		if (bounceSound != null)
+			bounceSound.Play();
+	}
 
-			// Collided with the top limit.
-			if (otherCollider.transform.position.y > transform.position.y && ballRigidbody.velocity.y > 0)
-			{
-				ballRigidbody.velocity = new Vector2(ballRigidbody.velocity.x * difficultyMultiplier,-ballRigidbody.velocity.y * difficultyMultiplier);
-			}
+	private static bool IsBounceTarget(Collider2D other)
+	{
+		return other.CompareTag("Limit") || other.CompareTag("Paddle");
+	}
 
-			// Collided with the bottom limit.
-			if (otherCollider.transform.position.y < transform.position.y && ballRigidbody.velocity.y < 0)
-			{
-				ballRigidbody.velocity = new Vector2(ballRigidbody.velocity.x * difficultyMultiplier, -ballRigidbody.velocity.y * difficultyMultiplier);
-			}
-		}
-		else if (otherCollider.tag == "Paddle")
-		{
-			GetComponent<AudioSource>().Play();
+	/// <summary>True when a ball at <paramref name="here"/> moving with <paramref name="velocity"/> goes towards
+	/// <paramref name="other"/>: a wall above and the ball going up, a paddle on the left and the ball going left...</summary>
+	private static bool MovingTowards(Collider2D other, Vector2 here, Vector2 velocity)
+	{
+		Vector3 there = other.transform.position;
+		if (other.CompareTag("Limit"))
+			return (there.y > here.y && velocity.y > 0f) || (there.y < here.y && velocity.y < 0f);
+		return (there.x < here.x && velocity.x < 0f) || (there.x > here.x && velocity.x > 0f);
+	}
 
-			// Collided with the left paddle.
-			if (otherCollider.transform.position.x < transform.position.x && ballRigidbody.velocity.x < 0)
-			{
-				ballRigidbody.velocity = new Vector2(-ballRigidbody.velocity.x * difficultyMultiplier,ballRigidbody.velocity.y * difficultyMultiplier);
-			}
-
-			// Collided with the left paddle.
-			if (otherCollider.transform.position.x > transform.position.x && ballRigidbody.velocity.x > 0)
-			{
-				ballRigidbody.velocity = new Vector2(-ballRigidbody.velocity.x * difficultyMultiplier, ballRigidbody.velocity.y * difficultyMultiplier);
-			}
-		}
+	/// <summary>The bounce, as in v2.0: a wall flips the vertical speed, a paddle the horizontal one, and both axes are
+	/// multiplied by Difficulty Multiplier. The sound plays on a bounce only (v2.0 also played it when the ball touched a
+	/// paddle from behind, after a point).</summary>
+	private Vector2 Bounced(Collider2D other, Vector2 velocity)
+	{
+		float k = SuperFastPongCheatPanel.SpeedUpOff ? 1f : difficultyMultiplier;
+		if (other.CompareTag("Limit"))
+			return new Vector2(velocity.x * k, -velocity.y * k);   // top or bottom wall
+		return new Vector2(-velocity.x * k, velocity.y * k);       // left or right paddle
 	}
 }
