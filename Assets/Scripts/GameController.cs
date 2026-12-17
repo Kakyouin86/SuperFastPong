@@ -23,12 +23,14 @@ public class GameController : MonoBehaviour
 	[Header("Goal sound (#PONG-GOAL-SFX1)")]
 	[Tooltip("The AudioSource that plays the goal sound (on this object, 2D). Empty = no goal sound.")]
 	public AudioSource goalAudio;
-	[Tooltip("Played when Settings > Goal Sound = Arcade Jingle (Assets/Sounds/Goal - Arcade Jingle).")]
-	public AudioClip goalArcadeJingle;
-	[Tooltip("Played when Settings > Goal Sound = Double Blip (Assets/Sounds/Goal - Double Blip).")]
-	public AudioClip goalDoubleBlip;
-	[Tooltip("Played when Settings > Goal Sound = Sweep Up (Assets/Sounds/Goal - Sweep Up).")]
-	public AudioClip goalSweepUp;
+	[Tooltip("Played when Settings > Goal Sound = Soft Chime (Assets/Sounds/Goal - Soft Chime).")]
+	public AudioClip goalSoftChime;
+	[Tooltip("Played when Settings > Goal Sound = Marimba Up (Assets/Sounds/Goal - Marimba Up).")]
+	public AudioClip goalMarimbaUp;
+	[Tooltip("Played when Settings > Goal Sound = Coin (Assets/Sounds/Goal - Coin).")]
+	public AudioClip goalCoin;
+	[Tooltip("Played when Settings > Goal Sound = Warm Pluck (Assets/Sounds/Goal - Warm Pluck).")]
+	public AudioClip goalWarmPluck;
 
 	private Ball currentBall;
 	private int score1 = 0;
@@ -90,13 +92,14 @@ public class GameController : MonoBehaviour
 		AudioClip clip = null;
 		switch (SuperFastPongSettings.GoalSound)
 		{
-			case SuperFastPongSettings.GoalSoundMode.ArcadeJingle: clip = goalArcadeJingle; break;
-			case SuperFastPongSettings.GoalSoundMode.DoubleBlip: clip = goalDoubleBlip; break;
-			case SuperFastPongSettings.GoalSoundMode.SweepUp: clip = goalSweepUp; break;
+			case SuperFastPongSettings.GoalSoundMode.SoftChime: clip = goalSoftChime; break;
+			case SuperFastPongSettings.GoalSoundMode.MarimbaUp: clip = goalMarimbaUp; break;
+			case SuperFastPongSettings.GoalSoundMode.Coin: clip = goalCoin; break;
+			case SuperFastPongSettings.GoalSoundMode.WarmPluck: clip = goalWarmPluck; break;
 		}
 		if (clip == null || goalAudio == null)
 			return;
-		goalAudio.PlayOneShot(clip);
+		goalAudio.PlayOneShot(clip, SuperFastPongSettings.GoalVolume);
 	}
 
 	// ── Cheat panel (SuperFastPongCheatPanel) ─────────────────────────────────────────────────
