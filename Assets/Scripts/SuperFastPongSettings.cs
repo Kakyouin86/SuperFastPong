@@ -29,6 +29,19 @@ public class SuperFastPongSettings : ScriptableObject
         Shown = 1,
     }
 
+    /// <summary>The sound of a goal (a point). (2026-12-17 #PONG-GOAL-SFX1)</summary>
+    public enum GoalSoundMode
+    {
+        [Tooltip("No sound on a goal (as in v2.0).")]
+        Off = 0,
+        [Tooltip("Goal - Arcade Jingle: four quick notes up, the last one held.")]
+        ArcadeJingle = 1,
+        [Tooltip("Goal - Double Blip: two short high blips.")]
+        DoubleBlip = 2,
+        [Tooltip("Goal - Sweep Up: a sweep up and a short sparkle.")]
+        SweepUp = 3,
+    }
+
     /// <summary>An option that is on or off. (2026-12-17 #PONG-SETTINGS1)</summary>
     public enum OnOff
     {
@@ -65,6 +78,13 @@ public class SuperFastPongSettings : ScriptableObject
         + "and clicks on the cheat panel never skip it. Live in Play.")]
     public OsakaStudios.SkipMode osakaStudiosSkip = OsakaStudios.SkipMode.KeyButtonOrClick;
 
+    // (2026-12-17 #PONG-GOAL-SFX1) Leo: "un sfx cuando hacen un gol". Three versions to choose by ear.
+    [Header("Sound")]
+    [Tooltip("The sound when a player scores (the ball leaves the field). Off = no sound, as in v2.0. The three sounds are "
+        + "in Assets/Sounds (Goal - ...), made by Tools/make_goal_sfx.py, and wired on the Game Controller of 01 - Game. "
+        + "Live in Play: change it and score again to hear the next one.")]
+    public GoalSoundMode goalSound = GoalSoundMode.ArcadeJingle;
+
     [Header("Social icons")]
     [Tooltip("The itch.io, Instagram and YouTube icons at the top right of the game screen (this game has no menu, so they sit on the field). Hidden (default) or Shown. "
         + "Which ones, their order and their links: the list below. Applied live, in Play and outside Play.")]
@@ -88,6 +108,9 @@ public class SuperFastPongSettings : ScriptableObject
         new SocialIconEntry(SocialIcon.Steam));
 
     /// <summary>The row of icons while it is shown; null = hidden.</summary>
+    /// <summary>The goal sound chosen (Goal Sound).</summary>
+    public static GoalSoundMode GoalSound { get { return Current.goalSound; } }
+
     /// <summary>True when the version text is shown (Version Label = Shown).</summary>
     public static bool VersionLabelShown { get { return Current.versionLabel == VersionLabelMode.Shown; } }
 
