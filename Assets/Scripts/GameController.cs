@@ -6,6 +6,7 @@ using TMPro;
 /// shows the two scores and serves the next ball. There is no end: the match goes on until the game is closed.
 /// (2026-12-17 #PONG-DIAG1) Every point is written to the log ([Diag] EVENT [Score]) with the ball's speed and bounces.
 /// (2026-12-17 #PONG-CHEATS1) The cheat panel adds points, resets the score and serves again through the public methods.
+/// (2026-12-17 #PONG-GOAL-SFX1) A goal plays the sound chosen in SuperFastPongSettings > Goal Sound (cheat points do not).
 /// </summary>
 public class GameController : MonoBehaviour
 {
@@ -18,6 +19,16 @@ public class GameController : MonoBehaviour
 	[Tooltip("How far from the centre (world units, left or right) the ball has to go for the point to count. "
 		+ "Past the right edge = a point for the left player, past the left edge = a point for the right player.")]
 	public float scoreCoordinates = 6;
+
+	[Header("Goal sound (#PONG-GOAL-SFX1)")]
+	[Tooltip("The AudioSource that plays the goal sound (on this object, 2D). Empty = no goal sound.")]
+	public AudioSource goalAudio;
+	[Tooltip("Played when Settings > Goal Sound = Arcade Jingle (Assets/Sounds/Goal - Arcade Jingle).")]
+	public AudioClip goalArcadeJingle;
+	[Tooltip("Played when Settings > Goal Sound = Double Blip (Assets/Sounds/Goal - Double Blip).")]
+	public AudioClip goalDoubleBlip;
+	[Tooltip("Played when Settings > Goal Sound = Sweep Up (Assets/Sounds/Goal - Sweep Up).")]
+	public AudioClip goalSweepUp;
 
 	private Ball currentBall;
 	private int score1 = 0;
@@ -68,8 +79,24 @@ public class GameController : MonoBehaviour
 		if (player == 1) score1++; else score2++;
 		GameDiagnostics.Event("Score", "Point for player " + player + ": " + score1 + " - " + score2
 			+ " (ball at " + currentBall.Speed.ToString("0.0") + " u/s after " + currentBall.Bounces + " bounces)", this);
+		PlayGoalSound();
 		Destroy(currentBall.gameObject);
 		SpawnBall();
+	}
+
+	/// <summary>(#PONG-GOAL-SFX1) The goal sound that Settings > Goal Sound chooses; nothing when it is Off or not wired.</summary>
+	private void PlayGoalSound()
+	{
+		AudioClip clip = null;
+		switch (SuperFastPongSettings.GoalSound)
+		{
+			case SuperFastPongSettings.GoalSoundMode.ArcadeJingle: clip = goalArcadeJingle; break;
+			case SuperFastPongSettings.GoalSoundMode.DoubleBlip: clip = goalDoubleBlip; break;
+			case SuperFastPongSettings.GoalSoundMode.SweepUp: clip = goalSweepUp; break;
+		}
+		if (clip == null || goalAudio == null)
+			return;
+		goalAudio.PlayOneShot(clip);
 	}
 
 	// ── Cheat panel (SuperFastPongCheatPanel) ─────────────────────────────────────────────────

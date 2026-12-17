@@ -299,6 +299,8 @@ MonoBehaviour:
   fadeSpeed: 0.25
   waitTimeBeforeTransition: 11
   skipFadeDuration: 0.5
+  introSound: {fileID: 244252461}
+  fadeSoundWithScreen: 1
 --- !u!4 &244252460
 Transform:
   m_ObjectHideFlags: 0

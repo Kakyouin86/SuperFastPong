@@ -10,7 +10,8 @@ using UnityEngine.UI;
 /// the fade in and the fade out could run at the same time on the same picture; the Cheat Panel Key and clicks on the
 /// cheat panel no longer skip the logo; the skip choice moved to the settings (was the bool Any Button Switches Scene).
 /// (2026-12-17 #OSAKA-INTRO2) As in the other games' intro: a skip fades to black in Skip Fade Duration (0.5 s) before
-/// the game loads, instead of cutting at once.
+/// the game loads, instead of cutting at once; the intro sound (the "Yooo") fades out with the picture (Fade Sound With
+/// Screen), so a skip no longer cuts it in the middle.
 /// </summary>
 public class OsakaStudios : MonoBehaviour
 {
@@ -36,6 +37,11 @@ public class OsakaStudios : MonoBehaviour
     [Tooltip("Seconds of the fade to black when the logo is skipped (from wherever the fade is), then the game loads. "
         + "0 = it loads at once.")]
     [Min(0f)] public float skipFadeDuration = 0.5f;
+    [Tooltip("The intro sound (the AudioSource that plays the \"Yooo\" on this object). Empty = no sound fade.")]
+    public AudioSource introSound;
+    [Tooltip("On = the intro sound fades out together with the fade to black (end of the wait or a skip), as in the other "
+        + "games. Off = it plays on until the game scene loads and cuts it.")]
+    public SuperFastPongSettings.OnOff fadeSoundWithScreen = SuperFastPongSettings.OnOff.On;
 
     private bool loading;      // the next scene was asked for: nothing loads it a second time
     private bool fadingOut;    // the fade to black has begun (end of the wait or a skip): a skip does not restart it
@@ -134,10 +140,16 @@ public class OsakaStudios : MonoBehaviour
 
     private IEnumerator FadeToBlack(float speed)
     {
+        // The sound goes from its volume now to silent while the picture goes from its alpha now to black.
+        bool fadeSound = introSound != null && fadeSoundWithScreen == SuperFastPongSettings.OnOff.On;
+        float startAlpha = fadeScreen.color.a;
+        float startVolume = fadeSound ? introSound.volume : 0f;
         // Fade from wherever it is to black
         while (fadeScreen.color.a < 1f)
         {
             fadeScreen.color = new Color(fadeScreen.color.r, fadeScreen.color.g, fadeScreen.color.b, fadeScreen.color.a + speed * Time.deltaTime);
+            if (fadeSound)
+                introSound.volume = startVolume * (1f - Mathf.InverseLerp(startAlpha, 1f, fadeScreen.color.a));
             yield return null;
         }
 
