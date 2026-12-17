@@ -17,6 +17,7 @@ Marketing (itch.io covers, page, screenshots, the game's logos): `Marketing/` at
 | [Changelog-2026-12-17b.md](Changelog-2026-12-17b.md) | Icons and version hidden, intro as in the other games, scenes renamed, Not Used (#PONG-HUD-CLEAN1, #OSAKA-INTRO2, #PONG-SCENES1, #PONG-NOTUSED1) |
 | [Changelog-2026-12-17c.md](Changelog-2026-12-17c.md) | Goal sound, three versions to choose in the settings; the intro sound fades with the picture (#PONG-GOAL-SFX1, #OSAKA-INTRO2) |
 | [Changelog-2026-12-17d.md](Changelog-2026-12-17d.md) | Softer goal sounds, four to choose, and a goal volume (#PONG-GOAL-SFX2) |
+| [Changelog-2026-12-17e.md](Changelog-2026-12-17e.md) | Check of infotips, tools, fonts and marketing against the other games; the shared audit scripts; a dead lighting reference cleared; score font with the shared GUID (#PONG-TOOLS2, #PONG-LIGHT1, #PONG-FONT1) |
 | [Revision-Pong-2026-12-17.md](Revision-Pong-2026-12-17.md) | The revision in detail: every finding, what was done, how it was checked and what to do if it fails |
 
 ## Settings
@@ -50,6 +51,7 @@ The shared tools, the same files as in the other games (never edit them here; wh
 - **Tools > Checkers:** Animation, Animation Event, Missing Reference, Missing Script, Prefab / Scene Defaults, Scene Integrity, Sprite Pivot, Sprite Settings. Each one can run by itself when Play starts (the check mark) or now ("Run ... Now").
 - **Tools > Asset Renamer, Create Animated Effect Object, Find Asset References, Missing Scripts Cleaner, Sorting Layer Checker, Sprite Sheet Slicer, Trailer Tools, Unused Asset Analyzer.**
 - **GameObject > Hierarchy Color:** colours for the Hierarchy.
+- **`Tools/` (outside Unity, read-only checks, the same files as in the other games):** `python -I Tools/audit_scene_data.py <project>` (missing assets, scripts, sprites, layers), `audit_dead_guids.py` (references to files that do not exist), `audit_animators.py` and `audit_anim_bindings.py` (animations; Pong has none). `make_goal_sfx.py` makes the goal sounds.
 
 ## Make a build
 
