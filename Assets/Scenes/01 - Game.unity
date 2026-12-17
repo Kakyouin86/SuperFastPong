@@ -158,9 +158,10 @@ MonoBehaviour:
   score2Text: {fileID: 1907360032}
   scoreCoordinates: 6
   goalAudio: {fileID: 159227127}
-  goalArcadeJingle: {fileID: 8300000, guid: 6bb111a5bd0643d1bacf3b4711735362, type: 3}
-  goalDoubleBlip: {fileID: 8300000, guid: 11169253661c4231803a801bb9ec5167, type: 3}
-  goalSweepUp: {fileID: 8300000, guid: a8a7913a149e4f74b9ace63704e83fa3, type: 3}
+  goalSoftChime: {fileID: 8300000, guid: 4f696c7a5fb9489983b29d40c5fff9ae, type: 3}
+  goalMarimbaUp: {fileID: 8300000, guid: 234df54ca453443780fe2f8ce074b0c1, type: 3}
+  goalCoin: {fileID: 8300000, guid: e3b738e7a34746a6b58b98f27470e024, type: 3}
+  goalWarmPluck: {fileID: 8300000, guid: 2fb25f52e75f48f18e9b0af973cad6b2, type: 3}
 --- !u!82 &159227127
 AudioSource:
   m_ObjectHideFlags: 0

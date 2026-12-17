@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b9383078d89a57488b6d67c23ad33a0, type: 3}
   m_Name: SuperFastPongSettings
   m_EditorClassIdentifier: 
-  goalSound: 1
+  goalSound: 4
+  goalVolume: 1
   socialIcons: 0
   versionLabel: 0
   socialIconRow:

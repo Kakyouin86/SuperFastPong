@@ -29,17 +29,20 @@ public class SuperFastPongSettings : ScriptableObject
         Shown = 1,
     }
 
-    /// <summary>The sound of a goal (a point). (2026-12-17 #PONG-GOAL-SFX1)</summary>
+    /// <summary>The sound of a goal (a point). (2026-12-17 #PONG-GOAL-SFX1, #PONG-GOAL-SFX2: the first three, 1 to 3, were
+    /// too loud and harsh; they are "(Not Used)" files now and their numbers are not reused.)</summary>
     public enum GoalSoundMode
     {
         [Tooltip("No sound on a goal (as in v2.0).")]
         Off = 0,
-        [Tooltip("Goal - Arcade Jingle: four quick notes up, the last one held.")]
-        ArcadeJingle = 1,
-        [Tooltip("Goal - Double Blip: two short high blips.")]
-        DoubleBlip = 2,
-        [Tooltip("Goal - Sweep Up: a sweep up and a short sparkle.")]
-        SweepUp = 3,
+        [Tooltip("Goal - Soft Chime: two bell notes ringing out.")]
+        SoftChime = 4,
+        [Tooltip("Goal - Marimba Up: three short wooden notes up.")]
+        MarimbaUp = 5,
+        [Tooltip("Goal - Coin: two quick notes, low then high.")]
+        Coin = 6,
+        [Tooltip("Goal - Warm Pluck: one low, round note. The quietest.")]
+        WarmPluck = 7,
     }
 
     /// <summary>An option that is on or off. (2026-12-17 #PONG-SETTINGS1)</summary>
@@ -82,8 +85,10 @@ public class SuperFastPongSettings : ScriptableObject
     [Header("Sound")]
     [Tooltip("The sound when a player scores (the ball leaves the field). Off = no sound, as in v2.0. The three sounds are "
         + "in Assets/Sounds (Goal - ...), made by Tools/make_goal_sfx.py, and wired on the Game Controller of 01 - Game. "
-        + "Live in Play: change it and score again to hear the next one.")]
-    public GoalSoundMode goalSound = GoalSoundMode.ArcadeJingle;
+        + "Live in Play: change it and score again to hear the next one. All four are soft and about as loud.")]
+    public GoalSoundMode goalSound = GoalSoundMode.SoftChime;
+    [Tooltip("Volume of the goal sound, 0 to 1 (1 = as the file is). Live in Play.")]
+    [Range(0f, 1f)] public float goalVolume = 1f;
 
     [Header("Social icons")]
     [Tooltip("The itch.io, Instagram and YouTube icons at the top right of the game screen (this game has no menu, so they sit on the field). Hidden (default) or Shown. "
@@ -110,6 +115,9 @@ public class SuperFastPongSettings : ScriptableObject
     /// <summary>The row of icons while it is shown; null = hidden.</summary>
     /// <summary>The goal sound chosen (Goal Sound).</summary>
     public static GoalSoundMode GoalSound { get { return Current.goalSound; } }
+
+    /// <summary>The goal sound's volume (Goal Volume), 0 to 1.</summary>
+    public static float GoalVolume { get { return Mathf.Clamp01(Current.goalVolume); } }
 
     /// <summary>True when the version text is shown (Version Label = Shown).</summary>
     public static bool VersionLabelShown { get { return Current.versionLabel == VersionLabelMode.Shown; } }
