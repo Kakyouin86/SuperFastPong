@@ -18,6 +18,7 @@ Marketing (itch.io covers, page, screenshots, the game's logos): `Marketing/` at
 | [Changelog-2026-12-17c.md](Changelog-2026-12-17c.md) | Goal sound, three versions to choose in the settings; the intro sound fades with the picture (#PONG-GOAL-SFX1, #OSAKA-INTRO2) |
 | [Changelog-2026-12-17d.md](Changelog-2026-12-17d.md) | Softer goal sounds, four to choose, and a goal volume (#PONG-GOAL-SFX2) |
 | [Changelog-2026-12-17e.md](Changelog-2026-12-17e.md) | Check of infotips, tools, fonts and marketing against the other games; the shared audit scripts; a dead lighting reference cleared; score font with the shared GUID (#PONG-TOOLS2, #PONG-LIGHT1, #PONG-FONT1) |
+| [Changelog-2026-12-17f.md](Changelog-2026-12-17f.md) | v3.0 on itch.io (v2.0 hidden, frame 960 x 600, Last update December 17); Itch Embed web template (#PONG-ITCH3, #PONG-WEB-EMBED1) |
 | [Revision-Pong-2026-12-17.md](Revision-Pong-2026-12-17.md) | The revision in detail: every finding, what was done, how it was checked and what to do if it fails |
 
 ## Settings
