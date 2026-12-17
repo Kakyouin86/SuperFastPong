@@ -4,6 +4,8 @@ using UnityEngine;
 /// (2026-12-16 #SOCIAL1) The game's own settings, edited in the Inspector: Assets/Resources/SuperFastPongSettings.asset
 /// (Tools > SUPER FAST Pong Settings selects it). Every option is an enum. While the asset does not exist, the defaults
 /// below are used. Read live: a change made in the Inspector during Play shows at once.
+/// (2026-12-17 #PONG-SETTINGS1) Cheat panel, ball and logo options added; the Inspector (SuperFastPongSettingsEditor) also
+/// has the cheat panel's buttons as "QA cheats (Play only)", and "Restore Defaults" on top puts back the values written here.
 /// </summary>
 public class SuperFastPongSettings : ScriptableObject
 {
@@ -18,10 +20,60 @@ public class SuperFastPongSettings : ScriptableObject
         Shown = 1,
     }
 
+    /// <summary>The version text (v3.0) at the bottom right. (2026-12-17 #PONG-HUD-CLEAN1)</summary>
+    public enum VersionLabelMode
+    {
+        [Tooltip("The version is not shown.")]
+        Hidden = 0,
+        [Tooltip("The version is shown.")]
+        Shown = 1,
+    }
+
+    /// <summary>An option that is on or off. (2026-12-17 #PONG-SETTINGS1)</summary>
+    public enum OnOff
+    {
+        Off = 0,
+        On = 1,
+    }
+
+    // (2026-12-17 #PONG-CHEATS1) Leo: "f2, settings, cheats". Same panel, key and switch as the other games.
+    [Header("Cheat panel (every build, release too)")]
+    [Tooltip("The Cheat Panel Key (F2 by default) opens the cheat panel in EVERY build, release too: points, reset score, serve "
+        + "again, ball speed-up, paddles that play by themselves, game speed, hide UI, go to scene. Off = no cheat panel "
+        + "(nothing opens, every cheat back to normal). The Cheat Panel Key again, Esc or a click outside the panel closes it.")]
+    public OnOff cheatPanel = OnOff.On;
+
+    [Tooltip("The key that opens and closes the cheat panel (default F2: F1 opens the browser's help in the web build). Any key; "
+        + "pick one the game does not use (W / S and the arrows move the paddles). While the panel is open, Esc or a click "
+        + "outside it also closes it. This key never skips the Osaka Studios logo. Live in Play.")]
+    public KeyCode cheatPanelKey = KeyCode.F2;
+
+    // (2026-12-17 #PONG-FASTBALL1) The ball speeds up x1.3 on every bounce and its collider is a trigger: from about
+    // 10 bounces on it moved further in one physics step than a paddle is wide and went through it (a point for the
+    // other side with the paddle in place) or through a wall.
+    [Header("Ball")]
+    [Tooltip("On (default) = before every physics step the ball looks ahead along its path; a wall or paddle it would reach "
+        + "this step is hit there, at any speed. Off = only the trigger, as in v2.0: a very fast ball can go through a paddle "
+        + "or a wall. The bounce itself (angle, x1.3 speed-up, sound) is the same either way. Live in Play.")]
+    public OnOff fastBallGuard = OnOff.On;
+
+    // (2026-12-17 #OSAKA-SKIP3) The logo's skip, in the settings as in the other games (was the bool Any Button Switches
+    // Scene on the logo scene, which was on).
+    [Header("Osaka Studios logo")]
+    [Tooltip("How the Osaka Studios logo can be skipped. Key Button Or Click (default, as before) = any key, joystick button "
+        + "or mouse click. Key Or Button Only = clicks do not skip. No Skip = it always plays to the end. The Cheat Panel Key "
+        + "and clicks on the cheat panel never skip it. Live in Play.")]
+    public OsakaStudios.SkipMode osakaStudiosSkip = OsakaStudios.SkipMode.KeyButtonOrClick;
+
     [Header("Social icons")]
-    [Tooltip("The itch.io, Instagram and YouTube icons at the bottom right of the game screen (this game has no menu). Hidden or Shown (default). "
+    [Tooltip("The itch.io, Instagram and YouTube icons at the top right of the game screen (this game has no menu, so they sit on the field). Hidden (default) or Shown. "
         + "Which ones, their order and their links: the list below. Applied live, in Play and outside Play.")]
-    public SocialIconsMode socialIcons = SocialIconsMode.Shown;   // (2026-12-16 #SOCIAL-ON2) Leo: "pong show"
+    // (2026-12-17 #PONG-HUD-CLEAN1) Leo: "saca logos y version. Tapan la pantalla." Hidden by default (was Shown, #SOCIAL-ON2).
+    public SocialIconsMode socialIcons = SocialIconsMode.Hidden;
+
+    [Tooltip("The version text (\"v3.0\", from Player Settings > Version) next to the icons. Hidden (default) or Shown. "
+        + "It covers the top of the field. Applied live, in Play and outside Play.")]
+    public VersionLabelMode versionLabel = VersionLabelMode.Hidden;   // (2026-12-17 #PONG-HUD-CLEAN1)
 
     // (2026-12-16 #SOCIAL-ROW1) Leo: "sacas totalmente cosas rigidas de codigo y pasa todo a settings. Todos los proyectos, con todos los iconos".
     [Tooltip("The icons from left to right: shown or hidden, the page each one opens, and arrows to change the order. They sit "
@@ -36,10 +88,25 @@ public class SuperFastPongSettings : ScriptableObject
         new SocialIconEntry(SocialIcon.Steam));
 
     /// <summary>The row of icons while it is shown; null = hidden.</summary>
+    /// <summary>True when the version text is shown (Version Label = Shown).</summary>
+    public static bool VersionLabelShown { get { return Current.versionLabel == VersionLabelMode.Shown; } }
+
     public static SocialIconsSettings SocialRow
     {
         get { return Current.socialIcons == SocialIconsMode.Shown ? Current.socialIconRow : null; }
     }
+
+    /// <summary>The cheat panel is allowed (no asset: on).</summary>
+    public static bool CheatPanelOn { get { return Current.cheatPanel == OnOff.On; } }
+
+    /// <summary>The key that opens / closes the cheat panel (no asset: F2).</summary>
+    public static KeyCode CheatPanelKey { get { return Current.cheatPanelKey; } }
+
+    /// <summary>The ball looks ahead for walls and paddles before every physics step (no asset: on).</summary>
+    public static bool FastBallGuardOn { get { return Current.fastBallGuard == OnOff.On; } }
+
+    /// <summary>How the Osaka Studios logo can be skipped (no asset: key, button or click).</summary>
+    public static OsakaStudios.SkipMode OsakaStudiosSkip { get { return Current.osakaStudiosSkip; } }
 
     private static SuperFastPongSettings loaded;
     private static SuperFastPongSettings defaults;

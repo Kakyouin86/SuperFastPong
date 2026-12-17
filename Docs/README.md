@@ -2,6 +2,10 @@
 
 Unity 2020.3.49f1. The project is at the root of the repo.
 
+Scenes (`Assets/Scenes`, numbered in build order as in the other games): `00 - Osaka Studios` (the logo), `01 - Game` (the match).
+
+Marketing (itch.io covers, page, screenshots, the game's logos): `Marketing/` at the root of the repo, outside Unity.
+
 | Document | What it is |
 |---|---|
 | [Changelog-2026-12-16.md](Changelog-2026-12-16.md) | Project at the root, fonts, marketing, build tool; what to test and how to undo |
@@ -9,6 +13,40 @@ Unity 2020.3.49f1. The project is at the root of the repo.
 | [Changelog-2026-12-16c.md](Changelog-2026-12-16c.md) | Unity 2020.3.27f1 > 2020.3.49f1, the security fix (#UNITY-2020-49) |
 | [Changelog-2026-12-16d.md](Changelog-2026-12-16d.md) | Icons to Leo's pages; identifier and names (#SOCIAL1, #APP-ID1) |
 | [Changelog-2026-12-16e.md](Changelog-2026-12-16e.md) | Icons of the menu chosen in the settings, version 3.0 on the screen: which ones, their order and their links; live outside Play too (#SOCIAL-ROW1, #SOCIAL-LIVE1, #VERSION-LABEL1) |
+| [Changelog-2026-12-17.md](Changelog-2026-12-17.md) | Revision: diagnostics in the log, F2 cheat panel, settings, fast ball fix, infotips, shared tools (#PONG-*) |
+| [Changelog-2026-12-17b.md](Changelog-2026-12-17b.md) | Icons and version hidden, intro as in the other games, scenes renamed, Not Used (#PONG-HUD-CLEAN1, #OSAKA-INTRO2, #PONG-SCENES1, #PONG-NOTUSED1) |
+| [Revision-Pong-2026-12-17.md](Revision-Pong-2026-12-17.md) | The revision in detail: every finding, what was done, how it was checked and what to do if it fails |
+
+## Settings
+
+**Tools > SUPER FAST Pong Settings** (`Assets/Resources/SuperFastPongSettings.asset`). Every option has an infotip: rest the mouse on its name. "Restore Defaults" at the top puts the values of the code back.
+
+- **Cheat panel:** On / Off and its key (F2). On in every build, release too; Off for a build without cheats.
+- **Ball > Fast Ball Guard:** On = a very fast ball can no longer go through a paddle or a wall.
+- **Osaka Studios logo:** how it can be skipped (key, button or click / key or button only / no skip).
+- **Social icons:** Hidden (default: they covered the field) or Shown; which ones, their order and links.
+- **Version Label:** the "v3.0" text, Hidden (default) or Shown.
+- Under the settings, **QA cheats (Play only)**: the same buttons as the F2 panel.
+
+## Cheat panel (F2)
+
+F2 in Play (Editor or any build) opens it; F2, Esc or a click outside closes it. Score (P1 +1, P2 +1, reset), Ball (serve again, speed-up off), Paddles (Auto P1 / Auto P2: they play by themselves), game speed x0.25 to x6, hide UI, go to scene. Rest the mouse on a button to see what it does.
+
+## Diagnostics (the log)
+
+Everything the game does that helps to find a bug is written as `[Diag]` lines: start (version, platform, screen), scenes, every point (score, ball speed, bounces), every serve, the fast-ball hits, every cheat, focus lost / back, timeScale changes, slow frames, every error with its context and, when Play stops or the game closes, a summary.
+
+- **Tools > Diagnostics** turns it on / off (on by default); **Tools > Diagnostics Settings** chooses what is written.
+- In the Editor: the Console and `%LOCALAPPDATA%\Unity\Editor\Editor.log`.
+- In a build, the Player.log: Windows `%USERPROFILE%\AppData\LocalLow\Osaka Studios\SUPER FAST Pong!\Player.log`, Mac `~/Library/Logs/Osaka Studios/SUPER FAST Pong!/Player.log`, Linux `~/.config/unity3d/Osaka Studios/SUPER FAST Pong!/Player.log`. The web build writes to the browser's console (F12).
+
+## Tools
+
+The shared tools, the same files as in the other games (never edit them here; what belongs to this game is in `SharedToolsProject.cs` and `SharedToolsProjectRuntime.cs`):
+
+- **Tools > Checkers:** Animation, Animation Event, Missing Reference, Missing Script, Prefab / Scene Defaults, Scene Integrity, Sprite Pivot, Sprite Settings. Each one can run by itself when Play starts (the check mark) or now ("Run ... Now").
+- **Tools > Asset Renamer, Create Animated Effect Object, Find Asset References, Missing Scripts Cleaner, Sorting Layer Checker, Sprite Sheet Slicer, Trailer Tools, Unused Asset Analyzer.**
+- **GameObject > Hierarchy Color:** colours for the Hierarchy.
 
 ## Make a build
 
