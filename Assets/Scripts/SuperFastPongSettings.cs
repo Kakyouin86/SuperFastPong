@@ -86,7 +86,7 @@ public class SuperFastPongSettings : ScriptableObject
     [Tooltip("The sound when a player scores (the ball leaves the field). Off = no sound, as in v2.0. The three sounds are "
         + "in Assets/Sounds (Goal - ...), made by Tools/make_goal_sfx.py, and wired on the Game Controller of 01 - Game. "
         + "Live in Play: change it and score again to hear the next one. All four are soft and about as loud.")]
-    public GoalSoundMode goalSound = GoalSoundMode.SoftChime;
+    public GoalSoundMode goalSound = GoalSoundMode.MarimbaUp;   // Leo's final pick (2026-12-17)
     [Tooltip("Volume of the goal sound, 0 to 1 (1 = as the file is). Live in Play.")]
     [Range(0f, 1f)] public float goalVolume = 1f;
 
