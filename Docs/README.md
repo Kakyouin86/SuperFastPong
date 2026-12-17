@@ -26,7 +26,7 @@ Marketing (itch.io covers, page, screenshots, the game's logos): `Marketing/` at
 - **Cheat panel:** On / Off and its key (F2). On in every build, release too; Off for a build without cheats.
 - **Ball > Fast Ball Guard:** On = a very fast ball can no longer go through a paddle or a wall.
 - **Osaka Studios logo:** how it can be skipped (key, button or click / key or button only / no skip).
-- **Sound > Goal Sound / Goal Volume:** the sound of a goal: Off / Soft Chime / Marimba Up / Coin / Warm Pluck, and its volume. The four are original soft sounds made by `Tools/make_goal_sfx.py` (run it again to remake them; their `.meta` and the scene's references stay).
+- **Sound > Goal Sound / Goal Volume:** the sound of a goal: Off / Soft Chime / Marimba Up (default) / Coin / Warm Pluck, and its volume. The four are original soft sounds made by `Tools/make_goal_sfx.py` (run it again to remake them; their `.meta` and the scene's references stay).
 - **Social icons:** Hidden (default: they covered the field) or Shown; which ones, their order and links.
 - **Version Label:** the "v3.0" text, Hidden (default) or Shown.
 - Under the settings, **QA cheats (Play only)**: the same buttons as the F2 panel.
