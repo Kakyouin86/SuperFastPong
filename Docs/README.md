@@ -21,11 +21,13 @@ Marketing (itch.io covers, page, screenshots, the game's logos): `Marketing/` at
 | [Changelog-2026-12-17f.md](Changelog-2026-12-17f.md) | v3.0 on itch.io (v2.0 hidden, frame 960 x 600, Last update December 17); Itch Embed web template (#PONG-ITCH3, #PONG-WEB-EMBED1) |
 | [Changelog-2026-12-18.md](Changelog-2026-12-18.md) | 16:9 picture on every screen (#SCREEN-SHAPE1); itch devlog v3.0 (#PONG-DEVLOG1) |
 | [Revision-Pong-2026-12-17.md](Revision-Pong-2026-12-17.md) | The revision in detail: every finding, what was done, how it was checked and what to do if it fails |
+| [Revision-Screen-Shape-2026-12-18.md](Revision-Screen-Shape-2026-12-18.md) | The screen shape in detail, with before/after screenshots (`Screenshots/Screen-Shape-2026-12-18`) |
 
 ## Settings
 
 **Tools > SUPER FAST Pong Settings** (`Assets/Resources/SuperFastPongSettings.asset`). Every option has an infotip: rest the mouse on its name. "Restore Defaults" at the top puts the values of the code back.
 
+- **Screen > Screen Shape:** how the picture fits a screen that is not 16:9: Exact 16x9 (default: the 16:9 picture, black bars where it does not fit), Keep 16x9 Picture (bars only on narrower screens), Fill Screen (no bars, the sides are cut). Live in Play.
 - **Cheat panel:** On / Off and its key (F2). On in every build, release too; Off for a build without cheats.
 - **Ball > Fast Ball Guard:** On = a very fast ball can no longer go through a paddle or a wall.
 - **Osaka Studios logo:** how it can be skipped (key, button or click / key or button only / no skip).
