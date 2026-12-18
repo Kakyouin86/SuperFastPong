@@ -11,5 +11,6 @@ ITCH (#PONG-ITCH3). https://osakastudios.itch.io/super-fast-pong (project 119681
 WEB TEMPLATE (#PONG-WEB-EMBED1). The web build used Unity's Default template: a fixed 960 x 600 canvas with the Unity bar under it, cut in the itch frame. Assets/WebGLTemplates/Itch Embed (the same one as the other 2020.3 games: the game fills the frame, no footer) and Player Settings > WebGL Template = Itch Embed (PROJECT:Itch Embed). The v3.0 web zip on itch had its index.html changed by hand the same way (title, the itch-embed style, canvas 100%), until the next build makes it with the template.
 ```
 
+- **21:30, rebuilt:** Leo built the four again from scratch with the template (20:26 - 20:30); uploaded with the same names, so they replaced the rows in place (platforms kept, Web ticked again as played in the browser, frame 960 x 600). The web zip on itch is no longer the hand-changed one. Checked: the public page lists the three v3.0 downloads and the new date; the web game starts (Osaka Studios logo) filling the frame.
 - **Checked:** the public page lists the three downloads with v3.0 and the new date in both languages; every save said "Saved". Not played on itch; the downloads were not run.
 - **To undo:** untick Hide on the v2.0 rows and hide the v3.0 ones; embed back to 1024 x 768; WebGL Template back to Default.
