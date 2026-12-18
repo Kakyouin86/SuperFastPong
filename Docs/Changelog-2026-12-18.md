@@ -15,3 +15,6 @@
   - If it fails: Settings > Screen = Fill Screen (as v3.0 on itch).
 - **#PONG-DEVLOG1** Devlog v3.0 posted on itch (ES / EN, for players): https://osakastudios.itch.io/super-fast-pong/devlog/1876179 . Text in `Marketing/Itch.io Devlogs/SUPER FAST Pong! - Devlog 01 (2026-12-18, ES-EN).md` (also in the shared marketing repo).
 - **#PONG-SHOTS1** Three new screenshots: see Changelog-2026-12-17f.
+
+### Added later on 2026-12-18 (docs only, nothing in the game changed)
+- **#SCREEN-SHAPE1 checked:** compile 0 errors / 0 warnings; Play test on a copy of the project (every build scene: the camera gets the 16:9 viewport with the bars camera under it, the `[Screen]` diagnostics line is written, 0 errors); before/after screenshots at 16:9, 16:10, 4:3 and 21:9 in `Docs/Screenshots/Screen-Shape-2026-12-18` (on 16:10 the paddles were half cut, on 4:3 off the screen). Details: `Revision-Screen-Shape-2026-12-18.md`.
