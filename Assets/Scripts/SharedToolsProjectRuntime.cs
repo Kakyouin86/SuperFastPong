@@ -45,4 +45,8 @@ public static class SharedToolsProjectRuntime
 
     /// <summary>Title of a log group; "" = no group headers / tags in the log. This game: none.</summary>
     public static string DefaultsCheckerLogGroupTitle(int group) => "";
+
+    // ── Screen shape (GameScreenShape, #SCREEN-SHAPE1) ─────────────────────────────────────────
+    /// <summary>How the picture fits a screen that is not 16:9. This game: SuperFastPongSettings > Screen.</summary>
+    public static GameScreenShape.Mode ScreenShape => SuperFastPongSettings.ScreenShape;
 }
