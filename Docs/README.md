@@ -25,6 +25,7 @@ Marketing (itch.io covers, page, screenshots, the game's logos): `Marketing/` at
 | [Changelog-2026-12-18d.md](Changelog-2026-12-18d.md) | The Osaka Studios logo keeps its shape (#OSAKA-LOGO-ASPECT1); the application icon is back (#PONG-ICON1) |
 | [Changelog-2026-12-18e.md](Changelog-2026-12-18e.md) | Web size 960 x 540 like every game (#WEB-SIZE1); Run In Background on (#PONG-PROJECT2) |
 | [Changelog-2026-12-18f.md](Changelog-2026-12-18f.md) | Web Gzip + Decompression Fallback like every game (#WEB-GZIP1); README Marketing section complete (#MARKETING-README1) |
+| [Changelog-2026-12-18-User-Settings.md](Changelog-2026-12-18-User-Settings.md) | Unity's UserSettings folder (this computer's editor preferences) ignored by git, as in every other game (#GIT-USERSETTINGS1). |
 | [Revision-Pong-2026-12-17.md](Revision-Pong-2026-12-17.md) | The revision in detail: every finding, what was done, how it was checked and what to do if it fails |
 | [Revision-Screen-Shape-2026-12-18.md](Revision-Screen-Shape-2026-12-18.md) | The screen shape in detail, with before/after screenshots (`Screenshots/Screen-Shape-2026-12-18`) |
 
