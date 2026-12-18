@@ -73,6 +73,14 @@ public class SuperFastPongSettings : ScriptableObject
         + "or a wall. The bounce itself (angle, x1.3 speed-up, sound) is the same either way. Live in Play.")]
     public OnOff fastBallGuard = OnOff.On;
 
+    [Header("Screen")]
+    [Tooltip("(2026-12-18 #SCREEN-SHAPE1) How the picture fits a screen that is not 16:9 (a 16:10 laptop, 4:3, the 960x600 "
+        + "web frame, 21:9). Keep 16x9 Picture = a narrower screen shows the same 16:9 picture with black bars "
+        + "above and below, nothing cut; a wider one shows a little more at the sides. Exact 16x9 = always the 16:9 "
+        + "picture, bars at the sides too on a wider screen (default here: the field is drawn for 16:9, so a 21:9 screen showed the camera's blue past the walls). Fill Screen = no bars, as the old versions: a narrower "
+        + "screen loses the sides. Live in Play. The menus and the score always fit (canvases on Expand, #UI-EXPAND1).")]
+    public GameScreenShape.Mode screenShape = GameScreenShape.Mode.Exact16x9;   // the field is drawn for 16:9: a wider screen showed Unity's blue past the walls
+
     // (2026-12-17 #OSAKA-SKIP3) The logo's skip, in the settings as in the other games (was the bool Any Button Switches
     // Scene on the logo scene, which was on).
     [Header("Osaka Studios logo")]
@@ -135,6 +143,9 @@ public class SuperFastPongSettings : ScriptableObject
 
     /// <summary>The ball looks ahead for walls and paddles before every physics step (no asset: on).</summary>
     public static bool FastBallGuardOn { get { return Current.fastBallGuard == OnOff.On; } }
+
+    /// <summary>(#SCREEN-SHAPE1) How the picture fits a screen that is not 16:9 (GameScreenShape reads it).</summary>
+    public static GameScreenShape.Mode ScreenShape { get { return Current.screenShape; } }
 
     /// <summary>How the Osaka Studios logo can be skipped (no asset: key, button or click).</summary>
     public static OsakaStudios.SkipMode OsakaStudiosSkip { get { return Current.osakaStudiosSkip; } }
