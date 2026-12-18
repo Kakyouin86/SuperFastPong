@@ -8,7 +8,7 @@ Icons and version off the field (#PONG-HUD-CLEAN1); intro as in the other games 
 ### Description
 ```
 ICONS AND VERSION (#PONG-HUD-CLEAN1). They covered the top of the field. Settings: Social Icons = Hidden and the new Version Label = Hidden (both live; Shown brings them back). Nothing deleted from the scene.
-INTRO (#OSAKA-INTRO2). The same as Racer X's: logo 1920x1080 on a canvas that expands (it was bigger than the screen and cut at the sides), and a skip fades to black in half a second before the game loads.
+INTRO (#OSAKA-INTRO2). The same as the other games': logo 1920x1080 on a canvas that expands (it was bigger than the screen and cut at the sides), and a skip fades to black in half a second before the game loads.
 SCENES (#PONG-SCENES1). 00 - Osaka Studios, 01 - Game, as in the other games; Build Settings and the logo's Next Scene follow.
 NOT USED (#PONG-NOTUSED1). Five files nothing uses renamed "(Not Used)" (kept); the three game logos (marketing) moved to Marketing/Logos.
 ```
