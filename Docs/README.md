@@ -24,6 +24,7 @@ Marketing (itch.io covers, page, screenshots, the game's logos): `Marketing/` at
 | [Changelog-2026-12-18c.md](Changelog-2026-12-18c.md) | Tools/audit_animators.py reads old controllers instead of stopping (#TOOLS-ANIM1) |
 | [Changelog-2026-12-18d.md](Changelog-2026-12-18d.md) | The Osaka Studios logo keeps its shape (#OSAKA-LOGO-ASPECT1); the application icon is back (#PONG-ICON1) |
 | [Changelog-2026-12-18e.md](Changelog-2026-12-18e.md) | Web size 960 x 540 like every game (#WEB-SIZE1); Run In Background on (#PONG-PROJECT2) |
+| [Changelog-2026-12-18f.md](Changelog-2026-12-18f.md) | Web Gzip + Decompression Fallback like every game (#WEB-GZIP1); README Marketing section complete (#MARKETING-README1) |
 | [Revision-Pong-2026-12-17.md](Revision-Pong-2026-12-17.md) | The revision in detail: every finding, what was done, how it was checked and what to do if it fails |
 | [Revision-Screen-Shape-2026-12-18.md](Revision-Screen-Shape-2026-12-18.md) | The screen shape in detail, with before/after screenshots (`Screenshots/Screen-Shape-2026-12-18`) |
 
@@ -70,7 +71,16 @@ The shared tools, the same files as in the other games (never edit them here; wh
 
 ## Marketing
 
-`Marketing/` holds this game's material: `Itch.io Page` (texts), `Itch.io Covers`, `Itch.io Screenshots` and `Mac Fix (Unsigned Apps).txt` (what to answer a player whose Mac says the app is damaged). When the page changes, change it here too.
+The itch.io page: https://osakastudios.itch.io/super-fast-pong. `Marketing/` holds this game's material and is the source of truth (a backup of every page lives in the studio's marketing backup):
+
+- `Itch.io Covers`: the 630 x 500 cover itch.io shows, its 1260 x 1000 master and the original art
+- `Itch.io Devlogs`: the devlog posts, ES then EN
+- `Itch.io Page`: the page texts (`Description (itch).html` = what is live, `Description.html` = the older text), header, background, theme and section headers
+- `Itch.io Screenshots`: the page screenshots, 16:9; old ones kept as "(Not Used)"
+- `Logos`: the game's logos
+- `Mac Fix (Unsigned Apps).txt`: what to answer a player whose Mac says the app is damaged
+
+When the page changes on itch.io, change it here too (and the backup).
 
 ## Fonts
 
