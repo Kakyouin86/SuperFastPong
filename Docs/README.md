@@ -27,6 +27,7 @@ Marketing (itch.io covers, page, screenshots, the game's logos): `Marketing/` at
 | [Changelog-2026-12-18f.md](Changelog-2026-12-18f.md) | Web Gzip + Decompression Fallback like every game (#WEB-GZIP1); README Marketing section complete (#MARKETING-README1) |
 | [Changelog-2026-12-18-User-Settings.md](Changelog-2026-12-18-User-Settings.md) | Unity's UserSettings folder (this computer's editor preferences) ignored by git, as in every other game (#GIT-USERSETTINGS1). |
 | [Changelog-2026-12-18-Itch.md](Changelog-2026-12-18-Itch.md) | itch.io: the last v3.0 builds of the day uploaded in place (#ITCH-UP5) |
+| [Changelog-2026-12-18-Arcade-Tall-Font.md](Changelog-2026-12-18-Arcade-Tall-Font.md) | Arcade Tall 6x11: an original tall, outlined arcade bitmap font (TextMeshPro) in the Fonts folder, plus its generator `Tools/arcade_tall_font.py`; nothing uses it yet; the Bitmap Colored shader it needs added (#ARCADE-TALL-FONT1) |
 | [Revision-Pong-2026-12-17.md](Revision-Pong-2026-12-17.md) | The revision in detail: every finding, what was done, how it was checked and what to do if it fails |
 | [Revision-Screen-Shape-2026-12-18.md](Revision-Screen-Shape-2026-12-18.md) | The screen shape in detail, with before/after screenshots (`Screenshots/Screen-Shape-2026-12-18`) |
 
