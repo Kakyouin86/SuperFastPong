@@ -24,7 +24,7 @@ Leo, 2026-12-17: update the old games: "Revisar bugs, escapes, posibles problema
 
 **Checked and not changed** (they work; changing them would change the game):
 
-- The match has no end and no pause; Esc does nothing during the match (only closes the cheat panel). In a fullscreen build the only way out is Alt+F4 / Cmd+Q. **For Leo:** a pause / quit on Esc would be a new feature: say if you want it (as an option, Off by default).
+- (2026-12-24: there is a pause with an exit now, #PONG-PAUSE1, and the paddles are fixed, #PONG-PADDLE2.) The match has no end and no pause; Esc does nothing during the match (only closes the cheat panel). In a fullscreen build the only way out is Alt+F4 / Cmd+Q. **For Leo:** a pause / quit on Esc would be a new feature: say if you want it (as an option, Off by default).
 - The ball's speed has no top: after a long rally it gets too fast to see (and to return). With the guard on it no longer goes through anything, however fast.
 - The paddles are dynamic bodies with no constraints (rotation and X not frozen). At the players' speed (8 u/s) they only touch the walls flat; in the test with the guard off, the cheat's Auto paddles (which move as fast as needed) slammed into a wall chasing a lost ball. The Auto paddles now aim inside the walls only. Freezing rotation and X would be a scene change: **for Leo**, say if you want it.
 - The ball is served at once after a point, in a random diagonal (as in v2.0).

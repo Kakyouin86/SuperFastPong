@@ -25,12 +25,17 @@ public class Paddle : MonoBehaviour
 
     void Update()
     {
+        // (2026-12-24 #PONG-SMOOTH1) Drawn in between the physics steps too, as the ball (Smooth Motion). Live in Play.
+        RigidbodyInterpolation2D smooth = SuperFastPongSettings.SmoothMotionOn ? RigidbodyInterpolation2D.Interpolate : RigidbodyInterpolation2D.None;
+        if (paddleRigidbody.interpolation != smooth)
+            paddleRigidbody.interpolation = smooth;
         if (SuperFastPongCheatPanel.IsAuto(Mathf.RoundToInt(playerIndex)))
         {
             paddleRigidbody.velocity = new Vector2(0, AutoVelocity());
             return;
         }
-        float verticalMovement = Input.GetAxis(axisName);
+        // (2026-12-24 #CHEAT-INPUT1) The keys are not for the game while the cheat panel has them: the paddle stands still.
+        float verticalMovement = SuperFastPongCheatPanel.BlocksGameInput ? 0f : Input.GetAxis(axisName);
         paddleRigidbody.velocity = new Vector2(0, verticalMovement * speed);
     }
 
@@ -46,20 +51,37 @@ public class Paddle : MonoBehaviour
             return 0f;
         float step = Mathf.Max(Time.fixedDeltaTime, 0.0001f);
         float target = ball.transform.position.y + ball.Velocity.y * step;   // where the ball will be after the next step
-        float reach = AutoReach();
+        float reach = Reach();
         if (reach > 0f)
             target = Mathf.Clamp(target, -reach, reach);
         return (target - paddleRigidbody.position.y) / step;
     }
 
-    private float autoReach = -1f;
+    /// <summary>The paddle's body.</summary>
+    public Rigidbody2D Body { get { return paddleRigidbody; } }
+
+    /// <summary>(2026-12-24 #PONG-FASTBALL2) How the paddle really moves in the coming physics step: a wall stops it, also with
+    /// the key still held. The Fast Ball Guard asks this: with the velocity alone it took a paddle held against a wall for
+    /// a moving one, and a fast ball went through its free end.</summary>
+    public Vector2 VelocityInStep(float step)
+    {
+        Vector2 velocity = paddleRigidbody.velocity;
+        float reach = Reach();
+        if (reach <= 0f || step <= 0f)
+            return velocity;
+        float y = paddleRigidbody.position.y;
+        float up = Mathf.Max(0f, reach - y) / step, down = Mathf.Max(0f, reach + y) / step;
+        return new Vector2(velocity.x, Mathf.Clamp(velocity.y, -down, up));
+    }
+
+    private float reachFound = -1f;
 
     /// <summary>How far up or down the paddle's centre can go before it touches a wall (Limits), measured once.
     /// 0 = no walls found (no clamp).</summary>
-    private float AutoReach()
+    private float Reach()
     {
-        if (autoReach >= 0f)
-            return autoReach;
+        if (reachFound >= 0f)
+            return reachFound;
         Collider2D own = GetComponent<Collider2D>();
         float inner = float.MaxValue;
         foreach (GameObject wall in GameObject.FindGameObjectsWithTag("Limit"))
@@ -68,7 +90,7 @@ public class Paddle : MonoBehaviour
             if (c != null)
                 inner = Mathf.Min(inner, Mathf.Min(Mathf.Abs(c.bounds.min.y), Mathf.Abs(c.bounds.max.y)));
         }
-        autoReach = own != null && inner < float.MaxValue ? Mathf.Max(0f, inner - own.bounds.extents.y - 0.01f) : 0f;
-        return autoReach;
+        reachFound = own != null && inner < float.MaxValue ? Mathf.Max(0f, inner - own.bounds.extents.y - 0.01f) : 0f;
+        return reachFound;
     }
 }

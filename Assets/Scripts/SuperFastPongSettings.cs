@@ -72,6 +72,10 @@ public class SuperFastPongSettings : ScriptableObject
         + "this step is hit there, at any speed. Off = only the trigger, as in v2.0: a very fast ball can go through a paddle "
         + "or a wall. The bounce itself (angle, x1.3 speed-up, sound) is the same either way. Live in Play.")]
     public OnOff fastBallGuard = OnOff.On;
+    [Tooltip("(2026-12-24 #PONG-SMOOTH1) The physics moves the ball and the paddles 50 times a second. On (default) = they are "
+        + "drawn in between too, so they move in every frame on a 60 or 144 Hz screen; what is seen comes up to 0.02 s later. "
+        + "Off = drawn only where the physics leaves them, as before. The match itself is the same. Live in Play.")]
+    public OnOff smoothMotion = OnOff.On;
 
     [Header("Screen")]
     [Tooltip("(2026-12-18 #SCREEN-SHAPE1) How the picture fits a screen that is not 16:9 (a 16:10 laptop, 4:3, the 960x600 "
@@ -80,6 +84,23 @@ public class SuperFastPongSettings : ScriptableObject
         + "picture, bars at the sides too on a wider screen (default here: the field is drawn for 16:9, so a 21:9 screen showed the camera's blue past the walls). Fill Screen = no bars, as the old versions: a narrower "
         + "screen loses the sides. Live in Play. The menus and the score always fit (canvases on Expand, #UI-EXPAND1).")]
     public GameScreenShape.Mode screenShape = GameScreenShape.Mode.Exact16x9;   // the field is drawn for 16:9: a wider screen showed Unity's blue past the walls
+
+    /// <summary>When the mouse pointer hides. (2026-12-24 #CURSOR-HIDE1)</summary>
+    public enum MousePointerMode
+    {
+        [Tooltip("Never hidden.")]
+        AlwaysVisible = 0,
+        [Tooltip("Hidden when a key is used, back when the mouse moves. In the editor too.")]
+        HiddenWithKeys = 1,
+        [Tooltip("The same, in a build only. In the editor the pointer always shows.")]
+        HiddenInBuildsOnly = 2,
+    }
+
+    [Header("Mouse")]
+    [Tooltip("The mouse pointer. Hidden In Builds Only (default): in a build it hides when a key is used and comes back when the "
+        + "mouse moves or clicks; in the editor it always shows. Hidden With Keys: in the editor too. Always Visible: never "
+        + "hidden. The cheat panel always shows it. Live in Play.")]
+    public MousePointerMode mousePointer = MousePointerMode.HiddenInBuildsOnly;
 
     // (2026-12-17 #OSAKA-SKIP3) The logo's skip, in the settings as in the other games (was the bool Any Button Switches
     // Scene on the logo scene, which was on).
@@ -91,12 +112,25 @@ public class SuperFastPongSettings : ScriptableObject
 
     // (2026-12-17 #PONG-GOAL-SFX1) Leo: "un sfx cuando hacen un gol". Three versions to choose by ear.
     [Header("Sound")]
-    [Tooltip("The sound when a player scores (the ball leaves the field). Off = no sound, as in v2.0. The three sounds are "
+    [Tooltip("The sound when a player scores (the ball leaves the field). Off = no sound, as in v2.0. The four sounds are "
         + "in Assets/Sounds (Goal - ...), made by Tools/make_goal_sfx.py, and wired on the Game Controller of 01 - Game. "
         + "Live in Play: change it and score again to hear the next one. All four are soft and about as loud.")]
     public GoalSoundMode goalSound = GoalSoundMode.MarimbaUp;   // Leo's final pick (2026-12-17)
     [Tooltip("Volume of the goal sound, 0 to 1 (1 = as the file is). Live in Play.")]
     [Range(0f, 1f)] public float goalVolume = 1f;
+
+    // (2026-12-24 #PONG-PAUSE1) Leo: "Pausa y salida. Con un hover y click".
+    [Header("Pause")]
+    [Tooltip("The key that pauses the match and goes on again (default Esc). In a web page in full screen the browser keeps the "
+        + "first Esc to leave full screen; the next one pauses. Pick one the game does not use (W / S and the arrows move the "
+        + "paddles). Live in Play.")]
+    public KeyCode pauseKey = KeyCode.Escape;
+    [Tooltip("(2026-12-24 #RESUME-CD1) Seconds counted down on the screen after RESUME or the pause key, with the match still "
+        + "stopped, to get back to the keys. 1 (default); 0 = it goes on at once. The pause key during the count opens the menu "
+        + "again. Live in Play.")]
+    [Range(0f, 5f)] public float resumeCountdown = 1f;
+    [Tooltip("Volume of the hover and click sounds of the pause, 0 to 1 (0 = silent). Live in Play.")]
+    [Range(0f, 1f)] public float menuVolume = 0.7f;
 
     [Header("Social icons")]
     [Tooltip("The itch.io, Instagram and YouTube icons at the top right of the game screen (this game has no menu, so they sit on the field). Hidden (default) or Shown. "
@@ -120,7 +154,43 @@ public class SuperFastPongSettings : ScriptableObject
         new SocialIconEntry(SocialIcon.Twitter),
         new SocialIconEntry(SocialIcon.Steam));
 
-    /// <summary>The row of icons while it is shown; null = hidden.</summary>
+    /// <summary>The black fade screen while you edit. (2026-12-24 #EDIT-BLACK1)</summary>
+    public enum BlackScreensMode
+    {
+        [Tooltip("Not drawn while you edit; a click goes through it.")]
+        Hidden = 0,
+        [Tooltip("Drawn over everything, as in the scene.")]
+        Shown = 1,
+    }
+
+    [Header("Editor")]
+    [Tooltip("The black fade screen of the logo scene while you edit. Hidden (default) = it does not cover the Scene view nor the "
+        + "Game view, and a click goes through it. Shown = drawn over everything. In Play and in builds it is always there, and "
+        + "nothing in the scene changes.")]
+    public BlackScreensMode editModeBlackScreens = BlackScreensMode.Hidden;
+
+#if UNITY_EDITOR
+    /// <summary>Raised after any change in the Inspector of this asset (editor only).</summary>
+    public static event System.Action EditorSettingsChanged;
+
+    private void OnValidate()
+    {
+        UnityEditor.EditorApplication.delayCall += () => EditorSettingsChanged?.Invoke();
+    }
+#endif
+
+    /// <summary>When the mouse pointer hides (no asset: in builds only).</summary>
+    public static MousePointerMode MousePointerChoice { get { return Current.mousePointer; } }
+
+    /// <summary>The key that pauses and goes on (no asset: Esc).</summary>
+    public static KeyCode PauseKey { get { return Current.pauseKey; } }
+
+    /// <summary>Seconds counted down before the match goes on (Resume Countdown); 0 = at once.</summary>
+    public static float ResumeCountdown { get { return Mathf.Max(0f, Current.resumeCountdown); } }
+
+    /// <summary>The volume of the pause's sounds (Menu Volume), 0 to 1.</summary>
+    public static float MenuVolume { get { return Mathf.Clamp01(Current.menuVolume); } }
+
     /// <summary>The goal sound chosen (Goal Sound).</summary>
     public static GoalSoundMode GoalSound { get { return Current.goalSound; } }
 
@@ -130,6 +200,7 @@ public class SuperFastPongSettings : ScriptableObject
     /// <summary>True when the version text is shown (Version Label = Shown).</summary>
     public static bool VersionLabelShown { get { return Current.versionLabel == VersionLabelMode.Shown; } }
 
+    /// <summary>The row of icons while it is shown; null = hidden.</summary>
     public static SocialIconsSettings SocialRow
     {
         get { return Current.socialIcons == SocialIconsMode.Shown ? Current.socialIconRow : null; }
@@ -143,6 +214,9 @@ public class SuperFastPongSettings : ScriptableObject
 
     /// <summary>The ball looks ahead for walls and paddles before every physics step (no asset: on).</summary>
     public static bool FastBallGuardOn { get { return Current.fastBallGuard == OnOff.On; } }
+
+    /// <summary>The ball and the paddles are drawn between the physics steps too (no asset: on).</summary>
+    public static bool SmoothMotionOn { get { return Current.smoothMotion == OnOff.On; } }
 
     /// <summary>(#SCREEN-SHAPE1) How the picture fits a screen that is not 16:9 (GameScreenShape reads it).</summary>
     public static GameScreenShape.Mode ScreenShape { get { return Current.screenShape; } }

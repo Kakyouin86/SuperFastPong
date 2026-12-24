@@ -8,6 +8,9 @@ using UnityEngine;
 /// own path for that step and bounces on every wall or paddle it reaches in it, even two or more in one step (a corner).
 /// Without it a fast ball (it moves further in one step than a paddle is wide from about 10 bounces on) went through
 /// paddles and walls.
+/// (2026-12-24 #PONG-SMOOTH1) Smooth Motion (SuperFastPongSettings): the physics moves the ball 50 times a second. Its picture
+/// (the child object) is drawn in between, along the path of the step with its bounces, so it moves in every frame. Not
+/// Unity's Interpolate: the guard places the ball again on a bounce, and that would draw it behind the paddle.
 /// </summary>
 public class Ball : MonoBehaviour
 {
@@ -32,6 +35,11 @@ public class Ball : MonoBehaviour
 	private BoxCollider2D ballCollider;
 	private AudioSource bounceSound;
 	private int bounces;
+	private Transform picture;                                        // the child with the sprite
+	private Vector3 pictureHome;                                      // its place inside the ball
+	private readonly Vector2[] pathPoints = new Vector2[MaxHitsPerStep + 2];   // this step: start, every bounce, end
+	private readonly float[] pathTimes = new float[MaxHitsPerStep + 2];        // seconds since the step began
+	private int pathCount;
 	private ContactFilter2D solidOnly;
 	private readonly RaycastHit2D[] sweepHits = new RaycastHit2D[8];
 
@@ -49,6 +57,12 @@ public class Ball : MonoBehaviour
 		ballRigidbody = GetComponent<Rigidbody2D>();
 		ballCollider = GetComponent<BoxCollider2D>();
 		bounceSound = GetComponent<AudioSource>();
+		SpriteRenderer sprite = GetComponentInChildren<SpriteRenderer>();
+		if (sprite != null && sprite.transform != transform)
+		{
+			picture = sprite.transform;
+			pictureHome = picture.localPosition;
+		}
 		// Walls and paddles are solid colliders; triggers (this ball, a ball that was not destroyed yet) are skipped.
 		solidOnly = new ContactFilter2D();
 		solidOnly.NoFilter();
@@ -66,13 +80,16 @@ public class Ball : MonoBehaviour
 	/// ends it exactly where that path ends. With no wall or paddle on the way nothing changes.</summary>
 	private void FixedUpdate()
 	{
-		if (!SuperFastPongSettings.FastBallGuardOn || ballCollider == null)
-			return;
 		Vector2 velocity = ballRigidbody.velocity;
-		if (velocity.sqrMagnitude <= 0f)
-			return;
-
 		float step = Time.fixedDeltaTime;
+		pathCount = 0;
+		AddToPath(0f, ballRigidbody.position);
+		if (!SuperFastPongSettings.FastBallGuardOn || ballCollider == null || velocity.sqrMagnitude <= 0f)
+		{
+			AddToPath(step, ballRigidbody.position + velocity * step);
+			return;
+		}
+
 		float startSpeed = velocity.magnitude;
 		Vector2 size = Vector2.Scale(ballCollider.size, (Vector2)transform.lossyScale);
 		Vector2 centre = ballRigidbody.position + ballCollider.offset;
@@ -88,13 +105,13 @@ public class Ball : MonoBehaviour
 			float firstTime = float.MaxValue;
 			Collider2D first = null;
 			FindFirstHit(centre, velocity, Vector2.zero, timeLeft, "Limit", null, ref firstTime, ref first);
-			Rigidbody2D[] paddles = Paddles();
+			Paddle[] paddles = Paddles();
 			for (int i = 0; i < paddles.Length; i++)
 			{
 				if (paddles[i] == null) continue;
-				Vector2 paddleVelocity = paddles[i].velocity;
+				Vector2 paddleVelocity = paddles[i].VelocityInStep(step);   // a wall stops it (#PONG-FASTBALL2)
 				// The paddle has moved by paddleVelocity * elapsed since the step began: the same as the ball moved back.
-				FindFirstHit(centre - paddleVelocity * elapsed, velocity, paddleVelocity, timeLeft, "Paddle", paddles[i], ref firstTime, ref first);
+				FindFirstHit(centre - paddleVelocity * elapsed, velocity, paddleVelocity, timeLeft, "Paddle", paddles[i].Body, ref firstTime, ref first);
 			}
 			if (first == null)
 				break;
@@ -104,16 +121,21 @@ public class Ball : MonoBehaviour
 			elapsed += firstTime;
 			velocity = Bounced(first, velocity);
 			hits++;
+			AddToPath(elapsed, centre - ballCollider.offset);
 			hitNames += (hitNames.Length > 0 ? " + " : "") + first.name;
 		}
 		if (hits == 0)
+		{
+			AddToPath(step, ballRigidbody.position + velocity * step);
 			return;
+		}
 
 		// Too many bounces in one step: the ball waits where the last one left it until the next step.
 		Vector2 end = hits >= MaxHitsPerStep && timeLeft > 0f ? centre : centre + velocity * Mathf.Max(timeLeft, 0f);
 		// The physics step moves the ball by velocity * step (no drag, no gravity): start it that much before the end.
 		ballRigidbody.velocity = velocity;
 		ballRigidbody.position = end - velocity * step - ballCollider.offset;
+		AddToPath(step, end - ballCollider.offset);
 		bounces += hits;
 		if (bounceSound != null)
 			bounceSound.Play();
@@ -124,6 +146,33 @@ public class Ball : MonoBehaviour
 		if (hits > 1 || stepDistance > Mathf.Min(size.x, size.y))
 			GameDiagnostics.Event("Ball", "Fast Ball Guard: " + hits + " hit(s) in one step (" + hitNames + ") at " + startSpeed.ToString("0.0")
 				+ " u/s (" + stepDistance.ToString("0.00") + " u per step, the ball is " + size.x.ToString("0.00") + " u)", this);
+	}
+
+	private void AddToPath(float time, Vector2 point)
+	{
+		pathTimes[pathCount] = time;
+		pathPoints[pathCount] = point;
+		pathCount++;
+	}
+
+	/// <summary>(#PONG-SMOOTH1) Draws the ball where it is on the path of the last physics step at this moment. Only the picture
+	/// moves: the bounces, the score and the cheats go on reading the ball itself.</summary>
+	private void LateUpdate()
+	{
+		if (picture == null)
+			return;
+		if (!SuperFastPongSettings.SmoothMotionOn || pathCount < 2)
+		{
+			picture.localPosition = pictureHome;
+			return;
+		}
+		float now = Mathf.Clamp(Time.time - Time.fixedTime, 0f, pathTimes[pathCount - 1]);
+		int i = 1;
+		while (i < pathCount - 1 && pathTimes[i] < now)
+			i++;
+		float length = pathTimes[i] - pathTimes[i - 1];
+		Vector2 here = length > 0f ? Vector2.Lerp(pathPoints[i - 1], pathPoints[i], (now - pathTimes[i - 1]) / length) : pathPoints[i];
+		picture.position = new Vector3(here.x, here.y, transform.position.z) + pictureHome;
 	}
 
 	/// <summary>Casts the ball's box from <paramref name="origin"/> along its velocity relative to a body that moves with
@@ -157,19 +206,19 @@ public class Ball : MonoBehaviour
 		}
 	}
 
-	private Rigidbody2D[] paddleBodies;
+	private Paddle[] paddleList;
 
-	/// <summary>The paddles' bodies (objects tagged Paddle), found once per ball.</summary>
-	private Rigidbody2D[] Paddles()
+	/// <summary>The paddles (objects tagged Paddle), found once per ball.</summary>
+	private Paddle[] Paddles()
 	{
-		if (paddleBodies == null)
+		if (paddleList == null)
 		{
 			GameObject[] found = GameObject.FindGameObjectsWithTag("Paddle");
-			paddleBodies = new Rigidbody2D[found.Length];
+			paddleList = new Paddle[found.Length];
 			for (int i = 0; i < found.Length; i++)
-				paddleBodies[i] = found[i].GetComponent<Rigidbody2D>();
+				paddleList[i] = found[i].GetComponent<Paddle>();
 		}
-		return paddleBodies;
+		return paddleList;
 	}
 
 	void OnTriggerEnter2D(Collider2D otherCollider)

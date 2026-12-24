@@ -12,7 +12,7 @@ Leo, 2026-12-18: "las DIMENSIONES DE LA PANTALLA!!! ... esto de mantener la vert
 
 - Screen Shape, default **Exact 16x9**: the whole field on every screen (bars above and below on 16:10 / 4:3, at the sides on 21:9).
 - `01 - Game`: the canvas on Expand (its reference stays 640x360: the same shape as 1920x1080). The intro was already Expand.
-- Run In Background stays off: Pong has no pause, so leaving the window stops the ball instead of letting it score alone (it came from the original project; kept on purpose).
+- (On since that evening, #PONG-PROJECT2, and there is a pause since 2026-12-24, #PONG-PAUSE1.) Run In Background stays off: Pong has no pause, so leaving the window stops the ball instead of letting it score alone (it came from the original project; kept on purpose).
 
 ## How it works (#SCREEN-SHAPE1)
 
