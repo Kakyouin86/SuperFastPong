@@ -64,7 +64,7 @@ Everything done in this game in 2026, checked again, and what applies or not: [C
 - W / S and the arrows do not move the paddles while the panel is open. Before, they did. Auto P1 / Auto P2 still play. (#CHEAT-INPUT1, `Paddle.cs`)
 - The click or key that closes the panel does nothing in the game: it does not press what is under it and does not skip the logo. (#CHEAT-CLOSE2, `OsakaStudios.cs`)
 
-**Mouse pointer (#CURSOR-HIDE1).** In a build it hides when a key is used and comes back when the mouse moves or clicks. F2 always shows it. In the editor it always shows. Settings > Mouse > Mouse Pointer: Always Visible / Hidden With Keys / Hidden In Builds Only (default). (`MousePointer.cs`, new)
+**Mouse pointer (#CURSOR-HIDE1).** In a build it hides when a key is used and comes back when the mouse moves or clicks. The pause and F2 always show it. In the editor it always shows. Settings > Mouse > Mouse Pointer: Always Visible / Hidden With Keys / Hidden In Builds Only (default). (`MousePointer.cs`, new)
 
 **Black screen while you edit (#EDIT-BLACK1).** `00 - Osaka Studios` was all black in the Scene and Game views, because of its fade picture. Now the picture is not drawn while you edit, and a click goes through it. In Play and in builds it is there as always; the scene did not change. Settings > Editor > Edit Mode Black Screens = Shown draws it again. (`Editor/EditModeBlackScreens.cs`, new)
 
@@ -119,3 +119,19 @@ In a separate copy of the project, Unity 2020.3.49f1:
 11. The ball and the paddles move without small jumps, also while the ball is fast. Compare with Settings > Smooth Motion = Off.
 12. In the pause, the click is heard when the mouse button comes up, together with the action. Held down: silent.
 13. The Windows build: EXIT closes it. The pointer hides when a key is pressed and comes back with the mouse; F2 shows it.
+
+### Last review, the same night (#LAST-REVIEW1)
+
+The whole change and all the game's scripts read again. No bug found in the match, the pause or the F2 panel. Only texts were wrong:
+
+- **Settings > Mouse Pointer:** its infotip, and the paragraph above, said that only the F2 panel always shows the pointer. The pause does too (`MousePointer.cs` always did it). (`SuperFastPongSettings.cs`)
+- **Curation-2026-12-24.md** said that menu sounds do not apply here: the pause has them.
+
+**Checked** in a copy, Unity 2020.3.49f1: 0 errors on compiling; Play from the logo to the match with simulated keys, 0 errors. RESUME with Space, Enter and the gamepad's first button, still held: it goes on once, does not pause again, and the paddle answers afterwards. A double Enter starts one count. Enter with the F2 panel over the pause presses nothing.
+
+**Not proven, needs a real keyboard:** see 14.
+
+**To test (Leo)**
+
+14. Hold W, press Esc, let go of W, click RESUME. The left paddle should stay still. If it slides up a little by itself, tell Claude: Unity does not refresh that key's value while the game is stopped.
+15. Settings: rest the mouse on Mouse Pointer and read the infotip.

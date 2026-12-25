@@ -99,7 +99,7 @@ public class SuperFastPongSettings : ScriptableObject
     [Header("Mouse")]
     [Tooltip("The mouse pointer. Hidden In Builds Only (default): in a build it hides when a key is used and comes back when the "
         + "mouse moves or clicks; in the editor it always shows. Hidden With Keys: in the editor too. Always Visible: never "
-        + "hidden. The cheat panel always shows it. Live in Play.")]
+        + "hidden. The pause and the cheat panel always show it. Live in Play.")]
     public MousePointerMode mousePointer = MousePointerMode.HiddenInBuildsOnly;
 
     // (2026-12-17 #OSAKA-SKIP3) The logo's skip, in the settings as in the other games (was the bool Any Button Switches
