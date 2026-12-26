@@ -3,6 +3,7 @@ using UnityEngine;
 /// <summary>
 /// A player's paddle: moves up and down with its input axis (Vertical1 = W / S, Vertical2 = the up / down arrows,
 /// in Project Settings > Input Manager). The walls (Limits) stop it.
+/// (2026-12-25 #TOUCH1) On a phone or tablet a finger moves it (TouchPaddles). (#GAMEPAD1) A gamepad too (PongGamepads).
 /// (2026-12-17 #PONG-CHEATS1) The cheat panel's "Auto P1 / Auto P2" makes it follow the ball by itself.
 /// </summary>
 public class Paddle : MonoBehaviour
@@ -35,7 +36,18 @@ public class Paddle : MonoBehaviour
             return;
         }
         // (2026-12-24 #CHEAT-INPUT1) The keys are not for the game while the cheat panel has them: the paddle stands still.
+        // (2026-12-25 #TOUCH1) A finger in this player's half of the screen: the paddle goes to its height, never faster than with the keys.
+        float height;
+        if (!SuperFastPongCheatPanel.BlocksGameInput && TouchPaddles.TryGetHeight(Mathf.RoundToInt(playerIndex), out height))
+        {
+            paddleRigidbody.velocity = new Vector2(0, Mathf.Clamp(VelocityTo(height), -speed, speed));
+            return;
+        }
         float verticalMovement = SuperFastPongCheatPanel.BlocksGameInput ? 0f : Input.GetAxis(axisName);
+        // (2026-12-25 #GAMEPAD1) The gamepad, when it is pushed.
+        float push = SuperFastPongCheatPanel.BlocksGameInput ? 0f : PongGamepads.Vertical(Mathf.RoundToInt(playerIndex));
+        if (push != 0f)
+            verticalMovement = push;
         paddleRigidbody.velocity = new Vector2(0, verticalMovement * speed);
     }
 
@@ -50,11 +62,16 @@ public class Paddle : MonoBehaviour
         if (ball == null)
             return 0f;
         float step = Mathf.Max(Time.fixedDeltaTime, 0.0001f);
-        float target = ball.transform.position.y + ball.Velocity.y * step;   // where the ball will be after the next step
+        return VelocityTo(ball.transform.position.y + ball.Velocity.y * step);   // where the ball will be after the next step
+    }
+
+    /// <summary>The velocity that takes the paddle to a height in one physics step, inside the walls.</summary>
+    private float VelocityTo(float height)
+    {
         float reach = Reach();
         if (reach > 0f)
-            target = Mathf.Clamp(target, -reach, reach);
-        return (target - paddleRigidbody.position.y) / step;
+            height = Mathf.Clamp(height, -reach, reach);
+        return (height - paddleRigidbody.position.y) / Mathf.Max(Time.fixedDeltaTime, 0.0001f);
     }
 
     /// <summary>The paddle's body.</summary>

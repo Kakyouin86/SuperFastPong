@@ -71,7 +71,8 @@ public class Ball : MonoBehaviour
 
 	void Start()
 	{
-		ballRigidbody.velocity = new Vector2(Random.Range(minXSpeed, maxXSpeed) * (Random.value > 0.5f ? 1 : -1), Random.Range(minYSpeed, maxYSpeed) * (Random.value > 0.5f ? 1 : -1));
+		// (2026-12-25 #WIDE-FIELD1) A wider field: as much faster to the sides, so the ball crosses it in the same time.
+		ballRigidbody.velocity = new Vector2(Random.Range(minXSpeed, maxXSpeed) * WideField.Stretch * (Random.value > 0.5f ? 1 : -1), Random.Range(minYSpeed, maxYSpeed) * (Random.value > 0.5f ? 1 : -1));
 		GameDiagnostics.Event("Ball", "Served: velocity (" + ballRigidbody.velocity.x.ToString("0.00") + ", " + ballRigidbody.velocity.y.ToString("0.00") + ")", this);
 	}
 
@@ -123,6 +124,7 @@ public class Ball : MonoBehaviour
 			hits++;
 			AddToPath(elapsed, centre - ballCollider.offset);
 			hitNames += (hitNames.Length > 0 ? " + " : "") + first.name;
+			VibratePaddle(first);
 		}
 		if (hits == 0)
 		{
@@ -233,6 +235,17 @@ public class Ball : MonoBehaviour
 		bounces++;
 		if (bounceSound != null)
 			bounceSound.Play();
+		VibratePaddle(otherCollider);
+	}
+
+	/// <summary>(2026-12-25 #VIBRATE1) The player whose paddle was hit feels it. The walls: nobody.</summary>
+	private static void VibratePaddle(Collider2D hit)
+	{
+		if (!hit.CompareTag("Paddle"))
+			return;
+		Paddle paddle = hit.GetComponentInParent<Paddle>();
+		if (paddle != null)
+			PongVibration.Hit(Mathf.RoundToInt(paddle.playerIndex));
 	}
 
 	private static bool IsBounceTarget(Collider2D other)

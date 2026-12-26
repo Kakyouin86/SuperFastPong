@@ -50,6 +50,8 @@ public class SuperFastPongSettingsEditor : Editor
                 continue;
             if (field.name == nameof(SuperFastPongSettings.socialIconRow) && settings.socialIcons == SuperFastPongSettings.SocialIconsMode.Hidden)
                 continue;
+            if (field.name == nameof(SuperFastPongSettings.vibrationStrength) && settings.vibration == SuperFastPongSettings.VibrationMode.Off)
+                continue;
             using (new EditorGUI.DisabledScope(field.name == "m_Script"))
                 EditorGUILayout.PropertyField(field, true);
         }

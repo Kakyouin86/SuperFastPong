@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
-/// (2026-12-24 #PONG-PAUSE1) The pause: Esc stops the match and shows RESUME and EXIT; Esc again goes on. Mouse, W / S, the
+/// (2026-12-24 #PONG-PAUSE1) The pause: Esc (or Start of a gamepad, #GAMEPAD1) stops the match and shows RESUME and EXIT; Esc again goes on. Mouse, W / S, the
 /// arrows and a gamepad move between the buttons; a click, Enter or Space presses one. It lives on "Pause Menu Canvas" in
 /// 01 - Game; its screen is off until a pause. Esc while the cheat panel is open only closes the panel.
 /// (2026-12-24 #RESUME-CD1) Going on counts down first (Resume Countdown in the settings, 1 second): the match stays stopped,
@@ -22,6 +22,9 @@ public class PauseMenu : MonoBehaviour
     public Button resumeButton;
     [Tooltip("EXIT: closes the game. On the web a page cannot close itself: it goes back to the logo.")]
     public Button exitButton;
+    [Tooltip("(#TOUCH1) The pause button at the top of the match, for a phone or tablet: there is no Esc there. Off in the scene; it "
+        + "shows once the game is played with fingers (Settings > Touch Controls). Empty = no button.")]
+    public RectTransform touchPauseButton;
     [Tooltip("What the countdown hides: PAUSED and the two buttons. The dark picture stays.")]
     public GameObject[] menuPieces;
     [Tooltip("The number of the countdown (its caption is its child). Off in the scene. Size, colour and place are changed on that "
@@ -45,6 +48,23 @@ public class PauseMenu : MonoBehaviour
     /// <summary>The match is stopped now: the menu or its countdown is on the screen.</summary>
     public static bool IsPaused { get { return instance != null && instance.paused; } }
 
+    /// <summary>(2026-12-25 #TOUCH1) The point (screen pixels) is on the pause button of a phone: that finger does not move a paddle.</summary>
+    public static bool IsOnPauseButton(Vector2 point)
+    {
+        return instance != null && instance.touchPauseButton != null && instance.touchPauseButton.gameObject.activeInHierarchy
+            && RectTransformUtility.RectangleContainsScreenPoint(instance.touchPauseButton, point, null);
+    }
+
+    /// <summary>(2026-12-25 #TOUCH1) The pause button shows during the match only, and only when the game is played with fingers.</summary>
+    private void ShowTouchButton()
+    {
+        if (touchPauseButton == null)
+            return;
+        bool show = !paused && !exiting && TouchPaddles.InUse;
+        if (touchPauseButton.gameObject.activeSelf != show)
+            touchPauseButton.gameObject.SetActive(show);
+    }
+
     private void Awake()
     {
         instance = this;
@@ -65,9 +85,10 @@ public class PauseMenu : MonoBehaviour
 
     private void Update()
     {
+        ShowTouchButton();
         if (exiting || SuperFastPongCheatPanel.BlocksGameInput)
             return;
-        if (Input.GetKeyDown(SuperFastPongSettings.PauseKey))
+        if (Input.GetKeyDown(SuperFastPongSettings.PauseKey) || PongGamepads.PauseDown())   // (2026-12-25 #GAMEPAD1) Start
         {
             if (counting)
                 BackToMenu();
@@ -94,9 +115,10 @@ public class PauseMenu : MonoBehaviour
             SelectQuietly(selected);   // a click on nothing takes the selection away
 
         // The project's Vertical axis has no keys (each player has their own), so the menu reads them here.
-        if (Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W))
+        int cross = PongGamepads.CrossPressed();   // (2026-12-25 #GAMEPAD1)
+        if (Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W) || cross > 0)
             Move(true);
-        else if (Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S))
+        else if (Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S) || cross < 0)
             Move(false);
     }
 

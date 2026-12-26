@@ -1,0 +1,53 @@
+# SUPER FAST Pong! — Devlog 02: v3.01 (2026-12-25, ES / EN)
+
+**NOT POSTED.** It goes up with the 3.01 builds. Leo: "anda actualizando los devlogs. A TODOS los juegos les ponemos xx.01 en su version".
+
+**Before posting:** the gamepads and the vibration felt on real ones (Leo has already approved the match on his iPhone). "Mobile friendly": **yes** (Leo, 2026-12-25). Tick it on the itch.io page when these builds go up, not before (the build that is there now has no finger controls), and take out the line that says it does not run on phones.
+
+**The page, the same day:** the text of `Marketing/Itch.io Page/Description (next build).html` with its "Last update" date in both languages, and the nine screenshots of `Marketing/Itch.io Screenshots`, 01 to 09.
+
+**Where every line comes from:** `Docs/`: Changelog-2026-12-24.md, Changelog-2026-12-25.md. Left out on purpose (tools, not for players): the cheat panel, the settings and the editor tools.
+
+**Post type:** Update. **Tags:** pong, 2players, update.
+
+## Text to paste
+
+```text
+TÍTULO: SUPER FAST Pong! v3.01: Ahora Con Los Dedos Y Con Joystick
+
+Jugalo en el celu, de a dos en la misma pantalla.
+
+En el celular
+- La mitad izquierda de la pantalla mueve una paleta y la derecha la otra. La paleta sigue a tu dedo.
+- Botón de pausa en pantalla, y la cancha llega hasta los bordes en pantallas anchas.
+- En iPhone, tocá la pantalla una vez al empezar para que haya sonido.
+
+Con joystick
+- Uno o dos joysticks. Con uno solo, cada jugador usa un stick.
+- Vibra al pegarle a la pelota y con cada gol. En Android vibra el celular.
+
+En todos lados
+- Pausa con Esc: seguir o salir, y una cuenta de un segundo para volver.
+- La pelota se mueve suave en cualquier monitor.
+- La pelota rápida ya no atraviesa una paleta apretada contra la pared.
+
+--------
+
+TITLE: SUPER FAST Pong! v3.01: Now With Fingers And Gamepads
+
+Play it on your phone, two players on the same screen.
+
+On a phone
+- The left half of the screen moves one paddle and the right half the other. The paddle follows your finger.
+- A pause button on screen, and the court reaches the edges on wide screens.
+- On an iPhone, tap the screen once at the start to get the sound.
+
+With a gamepad
+- One or two gamepads. With only one, each player takes a stick.
+- It vibrates when you hit the ball and with every goal. On Android the phone vibrates.
+
+Everywhere
+- Pause with Esc: resume or exit, and a one second countdown to come back.
+- The ball moves smoothly on any monitor.
+- A fast ball no longer goes through a paddle pressed against the wall.
+```

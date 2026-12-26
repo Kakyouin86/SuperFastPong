@@ -1,5 +1,7 @@
 # SUPER FAST Pong!: documentation
 
+**Spanish: the game has no Spanish text.** The Mac readme of the build is neutral (tú), and so is any Spanish added later. Confirmed by Leo, 2026-12-25 (#ES-REGISTER1). The itch.io pages and devlogs stay in Argentine Spanish.
+
 Unity 2020.3.49f1. The project is at the root of the repo.
 
 Scenes (`Assets/Scenes`, numbered in build order as in the other games): `00 - Osaka Studios` (the logo), `01 - Game` (the match).
@@ -30,6 +32,7 @@ Marketing (itch.io covers, page, screenshots, the game's logos): `Marketing/` at
 | [Changelog-2026-12-18-Arcade-Tall-Font.md](Changelog-2026-12-18-Arcade-Tall-Font.md) | Arcade Tall 6x11: an original tall, outlined arcade bitmap font (TextMeshPro) in the Fonts folder, plus its generator `Tools/arcade_tall_font.py`; nothing uses it yet; the Bitmap Colored shader it needs added (#ARCADE-TALL-FONT1) |
 | [Changelog-2026-12-19-Itch.md](Changelog-2026-12-19-Itch.md) | itch.io: tonight's builds uploaded in place, the hidden v2.0 files deleted, no devlog (#ITCH-UP9) |
 | [Changelog-2026-12-24.md](Changelog-2026-12-24.md) | Pause with Resume and Exit and a countdown, paddles fixed in place, the fast ball at a paddle held against a wall, smooth motion, shared tools up to date, four new fonts, the F2 panel keeps its clicks and keys, the mouse pointer hides in builds, no black screen while editing, Mac readme in neutral Spanish (#PONG-PAUSE1, #RESUME-CD1, #PONG-PADDLE2, #PONG-FASTBALL2, #PONG-SMOOTH1, #SFX-RELEASE1, #EDITOR-PACKAGES1, #TOOLS-FIX24, #FONTS-EVEN1, #CHEAT-CLICK1, #CHEAT-INPUT1, #CHEAT-CLOSE2, #CURSOR-HIDE1, #EDIT-BLACK1, #SETTINGS-HIDE1, #FONT-WARN1, #GIT-EOL1, #ES-NEUTRAL1) |
+| [Changelog-2026-12-25.md](Changelog-2026-12-25.md) | The match with fingers on a phone or tablet: paddles, pause button, web page; the field reaches the sides of a wide screen, sound on an iPhone, bigger pause (#TOUCH1, #WIDE-FIELD1, #WEB-SOUND1, #PAUSE-BIG1), full screen button, the game's own icon on the web page (#WEB-FULL1, #WEB-ICON1), gamepads and vibration (#GAMEPAD1, #VIBRATE1) |
 | [Curation-2026-12-24.md](Curation-2026-12-24.md) | Everything done in 2026, checked one by one; what was added, what does not apply, what Leo decided |
 | [Revision-Pong-2026-12-17.md](Revision-Pong-2026-12-17.md) | The revision in detail: every finding, what was done, how it was checked and what to do if it fails |
 | [Revision-Screen-Shape-2026-12-18.md](Revision-Screen-Shape-2026-12-18.md) | The screen shape in detail, with before/after screenshots (`Screenshots/Screen-Shape-2026-12-18`) |
@@ -39,12 +42,14 @@ Marketing (itch.io covers, page, screenshots, the game's logos): `Marketing/` at
 
 **Tools > SUPER FAST Pong Settings** (`Assets/Resources/SuperFastPongSettings.asset`). Every option has an infotip: rest the mouse on its name. "Restore Defaults" at the top puts the values of the code back.
 
-- **Screen > Screen Shape:** how the picture fits a screen that is not 16:9: Exact 16x9 (default: the 16:9 picture, black bars where it does not fit), Keep 16x9 Picture (bars only on narrower screens), Fill Screen (no bars, the sides are cut). Live in Play.
+- **Screen > Screen Shape:** how the picture fits a screen that is not 16:9: Keep 16x9 Picture (default: bars above and below on a narrower screen; on a wider one, a phone or 21:9, the field reaches the sides, `WideField.cs`), Exact 16x9 (always the 16:9 picture, bars at the sides too), Fill Screen (no bars, the sides are cut). Live in Play.
 - **Cheat panel:** On / Off and its key (F2). On in every build, release too; Off for a build without cheats.
 - **Ball > Fast Ball Guard:** On = a very fast ball can no longer go through a paddle or a wall.
 - **Ball > Smooth Motion:** On (default) = the ball and the paddles are drawn between the physics steps too. Off = as before.
 - **Osaka Studios logo:** how it can be skipped (key, button or click / key or button only / no skip).
 - **Sound > Goal Sound / Goal Volume:** the sound of a goal: Off / Soft Chime / Marimba Up (default) / Coin / Warm Pluck, and its volume. The four are original soft sounds made by `Tools/make_goal_sfx.py` (run it again to remake them; their `.meta` and the scene's references stay).
+- **Touch > Touch Controls:** On (default) = on a phone or tablet each half of the screen moves its paddle with a finger, and a pause button shows. With a mouse and keys nothing changes. Off = no fingers.
+- **Gamepad and Vibration:** Gamepads On (default) = the first gamepad moves the left paddle, the second the right one, Start pauses (one gamepad: its right stick is the right paddle). Vibration: what may vibrate (gamepad, phone, both) and how strong.
 - **Mouse > Mouse Pointer:** Hidden In Builds Only (default: it hides when a key is used, comes back with the mouse), Hidden With Keys (in the editor too), Always Visible.
 - **Social icons:** Hidden (default: they covered the field) or Shown; which ones, their order and links.
 - **Version Label:** the "v3.0" text, Hidden (default) or Shown.
@@ -53,6 +58,8 @@ Marketing (itch.io covers, page, screenshots, the game's logos): `Marketing/` at
 - Under the settings, **QA cheats (Play only)**: the same buttons as the F2 panel.
 
 ## Pause (Esc)
+
+With fingers: the button next to the right score (`Touch Pause Button` in `Pause Menu Canvas`).
 
 Esc in the match stops it and shows RESUME and EXIT; Esc again goes on. Before the match goes on, 1 second is counted down (Resume Countdown in the settings, 0 = at once). Mouse, W / S, the arrows or a gamepad. EXIT closes the game; on the web it goes back to the logo. The key and the volume of its sounds are in the settings (**Pause**); the two sounds and the screen are on `Pause Menu Canvas` in `01 - Game`, where the screen (`Pause Screen`) is off until a pause.
 

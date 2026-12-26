@@ -82,6 +82,7 @@ public class GameController : MonoBehaviour
 		GameDiagnostics.Event("Score", "Point for player " + player + ": " + score1 + " - " + score2
 			+ " (ball at " + currentBall.Speed.ToString("0.0") + " u/s after " + currentBall.Bounces + " bounces)", this);
 		PlayGoalSound();
+		PongVibration.GoalScored();   // (2026-12-25 #VIBRATE1)
 		Destroy(currentBall.gameObject);
 		SpawnBall();
 	}

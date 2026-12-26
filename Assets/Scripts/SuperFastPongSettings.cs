@@ -52,6 +52,15 @@ public class SuperFastPongSettings : ScriptableObject
         On = 1,
     }
 
+    /// <summary>What may vibrate. (2026-12-25 #VIBRATE1)</summary>
+    public enum VibrationMode
+    {
+        Off = 0,
+        GamepadOnly = 1,
+        PhoneOnly = 2,
+        GamepadAndPhone = 3,
+    }
+
     // (2026-12-17 #PONG-CHEATS1) Leo: "f2, settings, cheats". Same panel, key and switch as the other games.
     [Header("Cheat panel (every build, release too)")]
     [Tooltip("The Cheat Panel Key (F2 by default) opens the cheat panel in EVERY build, release too: points, reset score, serve "
@@ -80,10 +89,11 @@ public class SuperFastPongSettings : ScriptableObject
     [Header("Screen")]
     [Tooltip("(2026-12-18 #SCREEN-SHAPE1) How the picture fits a screen that is not 16:9 (a 16:10 laptop, 4:3, the 960x600 "
         + "web frame, 21:9). Keep 16x9 Picture = a narrower screen shows the same 16:9 picture with black bars "
-        + "above and below, nothing cut; a wider one shows a little more at the sides. Exact 16x9 = always the 16:9 "
-        + "picture, bars at the sides too on a wider screen (default here: the field is drawn for 16:9, so a 21:9 screen showed the camera's blue past the walls). Fill Screen = no bars, as the old versions: a narrower "
+        + "above and below, nothing cut; on a wider one (a phone, 21:9) the field reaches the sides: walls, paddles and goals "
+        + "(default). Exact 16x9 = always the 16:9 picture, bars at the sides too on a wider screen (the default until "
+        + "December 25, 2026). Fill Screen = no bars, as the old versions: a narrower "
         + "screen loses the sides. Live in Play. The menus and the score always fit (canvases on Expand, #UI-EXPAND1).")]
-    public GameScreenShape.Mode screenShape = GameScreenShape.Mode.Exact16x9;   // the field is drawn for 16:9: a wider screen showed Unity's blue past the walls
+    public GameScreenShape.Mode screenShape = GameScreenShape.Mode.Keep16x9Picture;   // (2026-12-25 #WIDE-FIELD1) was Exact16x9, before WideField
 
     /// <summary>When the mouse pointer hides. (2026-12-24 #CURSOR-HIDE1)</summary>
     public enum MousePointerMode
@@ -95,6 +105,24 @@ public class SuperFastPongSettings : ScriptableObject
         [Tooltip("The same, in a build only. In the editor the pointer always shows.")]
         HiddenInBuildsOnly = 2,
     }
+
+    // (2026-12-25 #TOUCH1) Leo: the web build on a phone, "para poder controlarlo con los dedos".
+    [Header("Touch (phone and tablet)")]
+    [Tooltip("On (default) = on a phone or tablet the left half of the screen moves the left paddle and the right half the right one: "
+        + "the paddle goes to the height of the finger, as fast as with the keys. Two fingers move both. A pause button shows at the "
+        + "top. With a mouse and keys nothing changes: it starts with the first finger on the screen. Off = no fingers. Live in Play.")]
+    public OnOff touchControls = OnOff.On;
+
+    // (2026-12-25 #GAMEPAD1 #VIBRATE1) Leo: "De hecho a Pong deberiamos ponerle tambien. Idem joystick."
+    [Header("Gamepad and Vibration")]
+    [Tooltip("On (default) = the first gamepad moves the left paddle, the second one the right paddle (left stick or cross) and Start "
+        + "pauses. With one gamepad its right stick moves the right paddle. The keys go on working. Off = keys and fingers only. Live in Play.")]
+    public OnOff gamepads = OnOff.On;
+    [Tooltip("What vibrates when the ball hits a paddle and when there is a goal: the gamepad, the phone, or both (default). Only what "
+        + "is being played with. An iPhone does not let a web page vibrate it. Live in Play.")]
+    public VibrationMode vibration = VibrationMode.GamepadAndPhone;
+    [Tooltip("How strong the vibration is: 1 = as made, 0 = nothing. Live in Play.")]
+    [Range(0f, 1f)] public float vibrationStrength = 1f;
 
     [Header("Mouse")]
     [Tooltip("The mouse pointer. Hidden In Builds Only (default): in a build it hides when a key is used and comes back when the "
@@ -181,6 +209,21 @@ public class SuperFastPongSettings : ScriptableObject
 
     /// <summary>When the mouse pointer hides (no asset: in builds only).</summary>
     public static MousePointerMode MousePointerChoice { get { return Current.mousePointer; } }
+
+    /// <summary>The paddles and the pause with a finger (no asset: on).</summary>
+    public static bool TouchControlsOn { get { return Current.touchControls == OnOff.On; } }
+
+    /// <summary>The paddles and the pause with a gamepad (no asset: on).</summary>
+    public static bool GamepadsOn { get { return Current.gamepads == OnOff.On; } }
+
+    /// <summary>The gamepad vibrates (no asset: yes).</summary>
+    public static bool GamepadVibrationOn { get { return (Current.vibration & VibrationMode.GamepadOnly) != 0; } }
+
+    /// <summary>The phone vibrates (no asset: yes).</summary>
+    public static bool PhoneVibrationOn { get { return (Current.vibration & VibrationMode.PhoneOnly) != 0; } }
+
+    /// <summary>How strong the vibration is, 0 to 1.</summary>
+    public static float VibrationStrength { get { return Mathf.Clamp01(Current.vibrationStrength); } }
 
     /// <summary>The key that pauses and goes on (no asset: Esc).</summary>
     public static KeyCode PauseKey { get { return Current.pauseKey; } }
