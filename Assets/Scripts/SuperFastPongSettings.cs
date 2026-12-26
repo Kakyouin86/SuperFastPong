@@ -20,7 +20,7 @@ public class SuperFastPongSettings : ScriptableObject
         Shown = 1,
     }
 
-    /// <summary>The version text (v3.0) at the bottom right. (2026-12-17 #PONG-HUD-CLEAN1)</summary>
+    /// <summary>The version text (v3.01) at the bottom right. (2026-12-17 #PONG-HUD-CLEAN1)</summary>
     public enum VersionLabelMode
     {
         [Tooltip("The version is not shown.")]
@@ -157,17 +157,21 @@ public class SuperFastPongSettings : ScriptableObject
         + "stopped, to get back to the keys. 1 (default); 0 = it goes on at once. The pause key during the count opens the menu "
         + "again. Live in Play.")]
     [Range(0f, 5f)] public float resumeCountdown = 1f;
+    [Tooltip("(2026-12-26 #AUTO-PAUSE1) On (default) = on the web the game pauses by itself when its page is hidden: a call, another "
+        + "app or tab, a locked screen. The pause is open when the player comes back. A click outside the game does not pause it. "
+        + "Off = the game goes on as soon as the page is seen again. The Windows, Mac and Linux builds do not use it. Live in Play.")]
+    public OnOff pauseWhenHidden = OnOff.On;
     [Tooltip("Volume of the hover and click sounds of the pause, 0 to 1 (0 = silent). Live in Play.")]
     [Range(0f, 1f)] public float menuVolume = 0.7f;
 
     [Header("Social icons")]
-    [Tooltip("The itch.io, Instagram and YouTube icons at the top right of the game screen (this game has no menu, so they sit on the field). Hidden (default) or Shown. "
+    [Tooltip("The itch.io, Instagram and YouTube icons at the bottom right of the game screen (this game has no menu, so they sit on the field). Hidden (default) or Shown. "
         + "Which ones, their order and their links: the list below. Applied live, in Play and outside Play.")]
     // (2026-12-17 #PONG-HUD-CLEAN1) Leo: "saca logos y version. Tapan la pantalla." Hidden by default (was Shown, #SOCIAL-ON2).
     public SocialIconsMode socialIcons = SocialIconsMode.Hidden;
 
-    [Tooltip("The version text (\"v3.0\", from Player Settings > Version) next to the icons. Hidden (default) or Shown. "
-        + "It covers the top of the field. Applied live, in Play and outside Play.")]
+    [Tooltip("The version text (\"v3.01\", from Player Settings > Version) under the icons. Hidden (default) or Shown. "
+        + "It covers the bottom wall. Applied live, in Play and outside Play.")]
     public VersionLabelMode versionLabel = VersionLabelMode.Hidden;   // (2026-12-17 #PONG-HUD-CLEAN1)
 
     // (2026-12-16 #SOCIAL-ROW1) Leo: "sacas totalmente cosas rigidas de codigo y pasa todo a settings. Todos los proyectos, con todos los iconos".
@@ -230,6 +234,9 @@ public class SuperFastPongSettings : ScriptableObject
 
     /// <summary>Seconds counted down before the match goes on (Resume Countdown); 0 = at once.</summary>
     public static float ResumeCountdown { get { return Mathf.Max(0f, Current.resumeCountdown); } }
+
+    /// <summary>On the web, a hidden page pauses the match (no asset: on).</summary>
+    public static bool PauseWhenHiddenOn { get { return Current.pauseWhenHidden == OnOff.On; } }
 
     /// <summary>The volume of the pause's sounds (Menu Volume), 0 to 1.</summary>
     public static float MenuVolume { get { return Mathf.Clamp01(Current.menuVolume); } }

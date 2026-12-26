@@ -33,6 +33,7 @@ Marketing (itch.io covers, page, screenshots, the game's logos): `Marketing/` at
 | [Changelog-2026-12-19-Itch.md](Changelog-2026-12-19-Itch.md) | itch.io: tonight's builds uploaded in place, the hidden v2.0 files deleted, no devlog (#ITCH-UP9) |
 | [Changelog-2026-12-24.md](Changelog-2026-12-24.md) | Pause with Resume and Exit and a countdown, paddles fixed in place, the fast ball at a paddle held against a wall, smooth motion, shared tools up to date, four new fonts, the F2 panel keeps its clicks and keys, the mouse pointer hides in builds, no black screen while editing, Mac readme in neutral Spanish (#PONG-PAUSE1, #RESUME-CD1, #PONG-PADDLE2, #PONG-FASTBALL2, #PONG-SMOOTH1, #SFX-RELEASE1, #EDITOR-PACKAGES1, #TOOLS-FIX24, #FONTS-EVEN1, #CHEAT-CLICK1, #CHEAT-INPUT1, #CHEAT-CLOSE2, #CURSOR-HIDE1, #EDIT-BLACK1, #SETTINGS-HIDE1, #FONT-WARN1, #GIT-EOL1, #ES-NEUTRAL1) |
 | [Changelog-2026-12-25.md](Changelog-2026-12-25.md) | The match with fingers on a phone or tablet: paddles, pause button, web page; the field reaches the sides of a wide screen, sound on an iPhone, bigger pause (#TOUCH1, #WIDE-FIELD1, #WEB-SOUND1, #PAUSE-BIG1), full screen button, the game's own icon on the web page (#WEB-FULL1, #WEB-ICON1), gamepads and vibration (#GAMEPAD1, #VIBRATE1) |
+| [Changelog-2026-12-26.md](Changelog-2026-12-26.md) | The last full pass: no slide after a pause, no shaking under a finger on a slow phone, sharp letters on phones, more gamepads, first ball in Exact 16x9, art without compression, the web game pauses by itself when its page is hidden, gamepad buttons held since before, a click outside the cheat panel (#AUTO-PAUSE1, #GAMEPAD3, #CHEAT-CLOSE3, #PONG-PAUSE2, #TOUCH2, #WEB-PHONE1, #GAMEPAD2, #WIDE-FIELD2, #ART-RAW1, #SETTINGS-TEXT1); silence while the web page is hidden (#WEB-SOUND3) |
 | [Curation-2026-12-24.md](Curation-2026-12-24.md) | Everything done in 2026, checked one by one; what was added, what does not apply, what Leo decided |
 | [Revision-Pong-2026-12-17.md](Revision-Pong-2026-12-17.md) | The revision in detail: every finding, what was done, how it was checked and what to do if it fails |
 | [Revision-Screen-Shape-2026-12-18.md](Revision-Screen-Shape-2026-12-18.md) | The screen shape in detail, with before/after screenshots (`Screenshots/Screen-Shape-2026-12-18`) |
@@ -52,7 +53,7 @@ Marketing (itch.io covers, page, screenshots, the game's logos): `Marketing/` at
 - **Gamepad and Vibration:** Gamepads On (default) = the first gamepad moves the left paddle, the second the right one, Start pauses (one gamepad: its right stick is the right paddle). Vibration: what may vibrate (gamepad, phone, both) and how strong.
 - **Mouse > Mouse Pointer:** Hidden In Builds Only (default: it hides when a key is used, comes back with the mouse), Hidden With Keys (in the editor too), Always Visible.
 - **Social icons:** Hidden (default: they covered the field) or Shown; which ones, their order and links.
-- **Version Label:** the "v3.0" text, Hidden (default) or Shown.
+- **Version Label:** the "v3.01" text, Hidden (default) or Shown.
 - **Editor > Edit Mode Black Screens:** Hidden (default) = the black fade picture of the logo scene is not drawn while you edit. Play and builds do not change.
 - An option that does nothing right now is not shown (the volume with the goal sound off); its value stays.
 - Under the settings, **QA cheats (Play only)**: the same buttons as the F2 panel.
@@ -62,6 +63,8 @@ Marketing (itch.io covers, page, screenshots, the game's logos): `Marketing/` at
 With fingers: the button next to the right score (`Touch Pause Button` in `Pause Menu Canvas`).
 
 Esc in the match stops it and shows RESUME and EXIT; Esc again goes on. Before the match goes on, 1 second is counted down (Resume Countdown in the settings, 0 = at once). Mouse, W / S, the arrows or a gamepad. EXIT closes the game; on the web it goes back to the logo. The key and the volume of its sounds are in the settings (**Pause**); the two sounds and the screen are on `Pause Menu Canvas` in `01 - Game`, where the screen (`Pause Screen`) is off until a pause.
+
+On the web the pause also opens by itself when the page is hidden: a call, another app or tab, a locked screen (Pause When Hidden in the settings, On by default). A click outside the game does not pause it, and the Windows, Mac and Linux builds do not use it.
 
 ## Cheat panel (F2)
 
@@ -97,7 +100,7 @@ The itch.io page: https://osakastudios.itch.io/super-fast-pong. `Marketing/` hol
 
 - `Itch.io Covers`: the 630 x 500 cover itch.io shows, its 1260 x 1000 master and the original art
 - `Itch.io Devlogs`: the devlog posts, ES then EN
-- `Itch.io Page`: the page texts (`Description (itch).html` = what is live, `Description.html` = the older text), header, background, theme and section headers
+- `Itch.io Page`: the page texts (`Description (itch).html` = what is live, `Description (next build).html` = what goes up with the next builds, `Description.html` = the older text), header, background, theme and section headers
 - `Itch.io Screenshots`: the page screenshots, 16:9; old ones kept as "(Not Used)"
 - `Logos`: the game's logos
 - `Mac Fix (Unsigned Apps).txt`: what to answer a player whose Mac says the app is damaged

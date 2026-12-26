@@ -100,6 +100,14 @@ public static class PongGamepads
         return startDown;
     }
 
+    /// <summary>(2026-12-26 #GAMEPAD3) What is held now does not count as pressed: a match that opens with Start still down.</summary>
+    public static void Forget()
+    {
+        PauseDown();
+        CrossPressed();
+        startDown = false;
+    }
+
     private enum Part { Stick, Cross, Right }
 
     private static float Strongest(float a, float b)
@@ -150,7 +158,10 @@ public static class PongGamepads
             if (string.IsNullOrEmpty(names[i]))
                 continue;
             slots[found] = i + 1;
-            xbox[found] = OnWindows && (names[i].IndexOf("xbox", System.StringComparison.OrdinalIgnoreCase) >= 0
+            // (2026-12-26 #GAMEPAD2) Gamepads of the Xbox kind from other makers have names such as "Controller (Gamepad F310)", with no
+            // "Xbox" in them: their cross and right stick did nothing and Start was looked for on another button.
+            xbox[found] = OnWindows && (names[i].StartsWith("Controller (", System.StringComparison.OrdinalIgnoreCase)
+                || names[i].IndexOf("xbox", System.StringComparison.OrdinalIgnoreCase) >= 0
                 || names[i].IndexOf("xinput", System.StringComparison.OrdinalIgnoreCase) >= 0);
             found++;
         }

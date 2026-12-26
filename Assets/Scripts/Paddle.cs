@@ -17,6 +17,7 @@ public class Paddle : MonoBehaviour
     private Rigidbody2D paddleRigidbody;
     private string axisName;
     private GameController game;
+    private bool oldEase;   // what is left of a key from before the pause
 
     private void Awake()
     {
@@ -40,10 +41,20 @@ public class Paddle : MonoBehaviour
         float height;
         if (!SuperFastPongCheatPanel.BlocksGameInput && TouchPaddles.TryGetHeight(Mathf.RoundToInt(playerIndex), out height))
         {
-            paddleRigidbody.velocity = new Vector2(0, Mathf.Clamp(VelocityTo(height), -speed, speed));
+            // (2026-12-26 #TOUCH2) The physics repeats this velocity until the next frame: on a slow frame (a phone saving battery draws
+            // 30 a second) that is two steps or more, and the paddle went past the finger and shook. So it aims at the whole frame.
+            float share = Mathf.Min(1f, Time.fixedDeltaTime / Mathf.Max(Time.deltaTime, 0.0001f));
+            paddleRigidbody.velocity = new Vector2(0, Mathf.Clamp(VelocityTo(height) * share, -speed, speed));
             return;
         }
-        float verticalMovement = SuperFastPongCheatPanel.BlocksGameInput ? 0f : Input.GetAxis(axisName);
+        // (2026-12-26 #PONG-PAUSE2) Unity eases a key in and out, and that stands still while the match is stopped: a key let go in
+        // the pause still counted as held after it, and the paddle slid by itself. (#CHEAT-CLOSE3) The same with the cheat panel.
+        float key = Input.GetAxisRaw(axisName), eased = Input.GetAxis(axisName);
+        if (PauseMenu.IsPaused || SuperFastPongCheatPanel.BlocksGameInput)
+            oldEase = true;
+        else if (key != 0f || eased == 0f)
+            oldEase = false;
+        float verticalMovement = SuperFastPongCheatPanel.BlocksGameInput || (oldEase && key == 0f) ? 0f : eased;
         // (2026-12-25 #GAMEPAD1) The gamepad, when it is pushed.
         float push = SuperFastPongCheatPanel.BlocksGameInput ? 0f : PongGamepads.Vertical(Mathf.RoundToInt(playerIndex));
         if (push != 0f)

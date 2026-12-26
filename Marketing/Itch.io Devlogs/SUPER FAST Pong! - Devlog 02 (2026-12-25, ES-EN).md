@@ -6,7 +6,7 @@
 
 **The page, the same day:** the text of `Marketing/Itch.io Page/Description (next build).html` with its "Last update" date in both languages, and the nine screenshots of `Marketing/Itch.io Screenshots`, 01 to 09.
 
-**Where every line comes from:** `Docs/`: Changelog-2026-12-24.md, Changelog-2026-12-25.md. Left out on purpose (tools, not for players): the cheat panel, the settings and the editor tools.
+**Where every line comes from:** `Docs/`: Changelog-2026-12-24.md, Changelog-2026-12-25.md, Changelog-2026-12-26.md. Left out on purpose (tools, not for players): the cheat panel, the settings and the editor tools.
 
 **Post type:** Update. **Tags:** pong, 2players, update.
 
@@ -21,6 +21,7 @@ En el celular
 - La mitad izquierda de la pantalla mueve una paleta y la derecha la otra. La paleta sigue a tu dedo.
 - Botón de pausa en pantalla, y la cancha llega hasta los bordes en pantallas anchas.
 - En iPhone, tocá la pantalla una vez al empezar para que haya sonido.
+- Si te llaman o cambiás de app, el juego queda en pausa y en silencio.
 
 Con joystick
 - Uno o dos joysticks. Con uno solo, cada jugador usa un stick.
@@ -41,6 +42,7 @@ On a phone
 - The left half of the screen moves one paddle and the right half the other. The paddle follows your finger.
 - A pause button on screen, and the court reaches the edges on wide screens.
 - On an iPhone, tap the screen once at the start to get the sound.
+- If you get a call or switch apps, the game waits on pause, in silence.
 
 With a gamepad
 - One or two gamepads. With only one, each player takes a stick.

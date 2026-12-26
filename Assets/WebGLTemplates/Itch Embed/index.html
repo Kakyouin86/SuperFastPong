@@ -90,9 +90,9 @@
 
       if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
         container.className = "unity-mobile";
-        // Avoid draining fillrate performance on mobile devices,
-        // and default/override low DPI mode on mobile browsers.
-        config.devicePixelRatio = 1;
+        // (2026-12-26 #WEB-PHONE1) At 1 a phone, with 2 or 3 pixels per point, stretched a small picture and the letters were blurry.
+        // 2 is enough: 3 would be 9 times the picture to draw.
+        config.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 2);
       } else {
         canvas.style.width = "100%";
         canvas.style.height = "100%";
@@ -118,6 +118,13 @@
           return sound;
         };
         ["touchend", "click", "keydown"].forEach(function (name) { window.addEventListener(name, wakeSound, true); });
+        // (2026-12-26 #WEB-SOUND3) With the page hidden (another tab or app, a locked screen) the song went on sounding. Now the
+        // sound waits for the player. Always asked, whatever its state: a quick return comes before the sound is really stopped.
+        document.addEventListener("visibilitychange", function () {
+          if (!sound || sound.state === "closed") return;
+          var change = document.hidden ? sound.suspend() : sound.resume();
+          if (change && change.catch) change.catch(function () {});
+        });
       }
 
       function loadGame() {

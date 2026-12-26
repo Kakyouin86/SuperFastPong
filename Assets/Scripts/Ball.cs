@@ -17,7 +17,6 @@ public class Ball : MonoBehaviour
 	[Tooltip("Every bounce multiplies the ball's speed by this (1.3 = 30% faster per bounce, on both axes). 1 = the speed never changes. "
 		+ "The cheat panel's \"Speed-up: OFF\" counts it as 1.")]
 	public float difficultyMultiplier = 1.3f;
-	//public float speed = 1f;
 	[Tooltip("Horizontal start speed (world units per second): a random value between Min and Max, to the left or right at random.")]
 	public float minXSpeed = 0.8f;
 	[Tooltip("Horizontal start speed: the top of the random range (see Min X Speed).")]
@@ -81,6 +80,8 @@ public class Ball : MonoBehaviour
 	/// ends it exactly where that path ends. With no wall or paddle on the way nothing changes.</summary>
 	private void FixedUpdate()
 	{
+		if (PauseMenu.IsPaused)   // (2026-12-26 #AUTO-PAUSE1) paused in the middle of a frame: its other steps do nothing
+			return;
 		Vector2 velocity = ballRigidbody.velocity;
 		float step = Time.fixedDeltaTime;
 		pathCount = 0;

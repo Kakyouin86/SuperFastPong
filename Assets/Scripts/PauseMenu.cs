@@ -1,4 +1,7 @@
 using System.Collections;
+#if UNITY_WEBGL && !UNITY_EDITOR
+using System.Runtime.InteropServices;
+#endif
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -11,6 +14,7 @@ using UnityEngine.UI;
 /// 01 - Game; its screen is off until a pause. Esc while the cheat panel is open only closes the panel.
 /// (2026-12-24 #RESUME-CD1) Going on counts down first (Resume Countdown in the settings, 1 second): the match stays stopped,
 /// so the hands are back on the keys when it starts. Esc during the count opens the menu again.
+/// (2026-12-26 #AUTO-PAUSE1) On the web it also opens by itself when the page was hidden (Pause When Hidden in the settings).
 /// </summary>
 public class PauseMenu : MonoBehaviour
 {
@@ -44,6 +48,7 @@ public class PauseMenu : MonoBehaviour
     private float countLeft;
     private bool quiet;            // the menu selects a button by itself: no hover sound
     private GameObject selected;   // the last button selected, to select it again after a click on nothing
+    private bool stickWaits;       // (2026-12-26 #GAMEPAD3) the stick was already pushed when the menu opened: not a choice yet
 
     /// <summary>The match is stopped now: the menu or its countdown is on the screen.</summary>
     public static bool IsPaused { get { return instance != null && instance.paused; } }
@@ -68,6 +73,8 @@ public class PauseMenu : MonoBehaviour
     private void Awake()
     {
         instance = this;
+        PageWasHidden();   // (2026-12-26 #AUTO-PAUSE1) hidden during the logo: that does not pause this match
+        PongGamepads.Forget();   // (2026-12-26 #GAMEPAD3) nor does the Start that skipped it
         if (menuAudio != null)
             menuAudio.ignoreListenerPause = true;
         if (pauseScreen != null)
@@ -86,9 +93,14 @@ public class PauseMenu : MonoBehaviour
     private void Update()
     {
         ShowTouchButton();
+        LookAtThePage();
+        // (2026-12-26 #GAMEPAD3) Read in every frame, also when they do nothing: if not, one held since before counts as pressed now.
+        bool start = PongGamepads.PauseDown();   // (2026-12-25 #GAMEPAD1)
+        int cross = PongGamepads.CrossPressed();
+        LookAtTheStick();
         if (exiting || SuperFastPongCheatPanel.BlocksGameInput)
             return;
-        if (Input.GetKeyDown(SuperFastPongSettings.PauseKey) || PongGamepads.PauseDown())   // (2026-12-25 #GAMEPAD1) Start
+        if (Input.GetKeyDown(SuperFastPongSettings.PauseKey) || start)
         {
             if (counting)
                 BackToMenu();
@@ -115,11 +127,60 @@ public class PauseMenu : MonoBehaviour
             SelectQuietly(selected);   // a click on nothing takes the selection away
 
         // The project's Vertical axis has no keys (each player has their own), so the menu reads them here.
-        int cross = PongGamepads.CrossPressed();   // (2026-12-25 #GAMEPAD1)
         if (Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W) || cross > 0)
             Move(true);
         else if (Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S) || cross < 0)
             Move(false);
+    }
+
+    /// <summary>(2026-12-26 #GAMEPAD3) The Event System moves the selection with a stick that is only held. One pushed since the match
+    /// (moving a paddle) went to EXIT as the pause opened: it does nothing until it has been let go.</summary>
+    private void LookAtTheStick()
+    {
+        if (!paused || SuperFastPongCheatPanel.BlocksGameInput)
+            stickWaits = true;
+        else if (Mathf.Abs(Input.GetAxisRaw("Vertical")) < 0.5f)
+            stickWaits = false;
+        if (EventSystem.current != null)
+            EventSystem.current.sendNavigationEvents = !stickWaits;
+    }
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+    [DllImport("__Internal")] private static extern int GamePageWasHidden();   // Plugins/WebGL/GamePageHidden.jslib
+    private static bool PageWasHidden() { return GamePageWasHidden() != 0; }
+#else
+    private static bool PageWasHidden() { return false; }
+#endif
+
+    // The first frame after coming back plays up to a third of a second of match at once, before Update: too late to ask only there.
+    private void FixedUpdate()
+    {
+        LookAtThePage();
+    }
+
+    private void LookAtThePage()
+    {
+        if (PageWasHidden() && SuperFastPongSettings.PauseWhenHiddenOn && !exiting)
+            PauseByItself();
+    }
+
+    /// <summary>(2026-12-26 #AUTO-PAUSE1) The page was hidden (a call, another app or tab, a locked screen): the same as the pause
+    /// key, but it never goes on. With the cheat panel open too: the menu waits under it, as when the panel is opened in a pause.</summary>
+    private void PauseByItself()
+    {
+        if (paused && !counting)
+            return;
+        GameDiagnostics.Event("Pause", "The page was hidden", this);
+        // The page may never hear that a finger or a key was let go while it was hidden: they count again when pressed again.
+        TouchPaddles.LetGo();
+        Input.ResetInputAxes();
+        if (counting)
+        {
+            BackToMenu();
+            return;
+        }
+        Pause();
+        Physics2D.simulationMode = SimulationMode2D.Script;   // the physics steps left in this frame do not move the match
     }
 
     private void Move(bool up)
@@ -226,6 +287,7 @@ public class PauseMenu : MonoBehaviour
     {
         Time.timeScale = SuperFastPongCheatPanel.CurrentSpeed;   // x1, or the speed picked in the cheat panel
         AudioListener.pause = false;
+        Physics2D.simulationMode = SimulationMode2D.FixedUpdate;
     }
 
     private void SelectQuietly(GameObject button)

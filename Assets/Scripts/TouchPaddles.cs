@@ -10,7 +10,7 @@ using UnityEngine;
 /// </summary>
 public static class TouchPaddles
 {
-    private static readonly Dictionary<int, int> owners = new Dictionary<int, int>();   // finger > player (1, 2; 0 = the pause button's)
+    private static readonly Dictionary<int, int> owners = new Dictionary<int, int>();   // finger > player (1, 2; 0 = nobody: the pause button's, or let go)
     private static bool fingerSeen;
     private static int readFrame = -1;
 
@@ -54,6 +54,14 @@ public static class TouchPaddles
             return true;
         }
         return false;
+    }
+
+    /// <summary>(2026-12-26 #AUTO-PAUSE1) The fingers on the screen now move nothing until they touch it again.</summary>
+    public static void LetGo()
+    {
+        Read();
+        for (int i = 0; i < Input.touchCount; i++)
+            owners[Input.GetTouch(i).fingerId] = 0;
     }
 
     /// <summary>Once a frame: which player each finger on the screen belongs to.</summary>

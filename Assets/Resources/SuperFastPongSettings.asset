@@ -12,8 +12,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b9383078d89a57488b6d67c23ad33a0, type: 3}
   m_Name: SuperFastPongSettings
   m_EditorClassIdentifier: 
+  cheatPanel: 1
+  cheatPanelKey: 283
+  fastBallGuard: 1
+  smoothMotion: 1
+  screenShape: 0
+  touchControls: 1
+  gamepads: 1
+  vibration: 3
+  vibrationStrength: 1
+  mousePointer: 2
+  osakaStudiosSkip: 0
   goalSound: 5
   goalVolume: 1
+  pauseKey: 27
+  resumeCountdown: 1
+  pauseWhenHidden: 1
+  menuVolume: 0.7
   socialIcons: 0
   versionLabel: 0
   socialIconRow:
@@ -39,3 +54,4 @@ MonoBehaviour:
     position: {x: 0, y: 0}
     spacing: 31.7
     size: 1
+  editModeBlackScreens: 0

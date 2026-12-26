@@ -7,12 +7,12 @@ using UnityEngine.UI;
 /// <see cref="Application.version"/> (Player Settings, Version), so a new version shows here with no scene edit. The text
 /// typed in the scene is only what the Editor shows outside Play.
 /// (2026-12-17 #PONG-HUD-CLEAN1) Shown or hidden as SuperFastPongSettings > Version Label says (Hidden by default: it
-/// covered the top of the field). Checked every frame, so a change in the Inspector during Play shows at once. Only the
+/// covered the bottom of the field). Checked every frame, so a change in the Inspector during Play shows at once. Only the
 /// text component is switched off; the object stays, so the Editor still shows the layout.
 /// </summary>
 public class MenuVersionLabel : MonoBehaviour
 {
-    [Tooltip("Written before the version number: \"v\" shows \"v3.0\". Empty = the number alone.")]
+    [Tooltip("Written before the version number: \"v\" shows \"v3.01\". Empty = the number alone.")]
     public string prefix = "v";
 
     private Text text;

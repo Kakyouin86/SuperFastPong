@@ -72,7 +72,10 @@ public class WideField : MonoBehaviour
 
     private void Fit()
     {
-        float stretch = Mathf.Clamp(view.aspect / GameScreenShape.TargetAspect, 1f, maxStretch);
+        // (2026-12-26 #WIDE-FIELD2) Exact 16x9 is asked here too: the bars come at the end of the first frame, after the first serve,
+        // so on a wide screen that first ball went out as fast as on the wide field.
+        bool exact = SuperFastPongSettings.ScreenShape == GameScreenShape.Mode.Exact16x9;
+        float stretch = exact ? 1f : Mathf.Clamp(view.aspect / GameScreenShape.TargetAspect, 1f, maxStretch);
         if (Mathf.Abs(stretch - Stretch) < 0.001f)
             return;
         Stretch = stretch;
