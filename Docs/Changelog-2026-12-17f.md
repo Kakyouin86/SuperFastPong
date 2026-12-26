@@ -17,5 +17,5 @@ WEB TEMPLATE (#PONG-WEB-EMBED1). The web build used Unity's Default template: a 
 
 ## Screenshots (2026-12-18, #PONG-SHOTS1)
 - The page had two near-identical screenshots (same 0 - 2 score, only the ball moved). Three new ones taken from the v3.0 web game on itch at 1920 x 1200 (16:10, the frame's shape), each with a different score: 3 - 3, 4 - 5, 5 - 6. In `Marketing/Itch.io Screenshots/` as `Screenshot 04 / 05 / 06`.
-- The old two are kept as `Screenshot 02 (Not Used)` / `03 (Not Used)` and were taken off the itch page. Checked on the public page: three screenshots.
+- The old two are kept in `Not Used` (since 2026-12-26 the stored ones go from 10 on) and were taken off the itch page. Checked on the public page: three screenshots.
 - Cover unchanged (the "SUPER FAST PONG!" one with the Osaka Studios logo).
