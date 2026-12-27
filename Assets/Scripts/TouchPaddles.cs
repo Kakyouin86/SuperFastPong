@@ -44,9 +44,9 @@ public static class TouchPaddles
         Camera view = Camera.main;
         if (view == null)
             return false;
-        for (int i = 0; i < Input.touchCount; i++)
+        for (int i = 0; i < GameFingers.Count; i++)
         {
-            Touch touch = Input.GetTouch(i);
+            Touch touch = GameFingers.Get(i);
             int owner;
             if (!owners.TryGetValue(touch.fingerId, out owner) || owner != player)
                 continue;
@@ -60,8 +60,8 @@ public static class TouchPaddles
     public static void LetGo()
     {
         Read();
-        for (int i = 0; i < Input.touchCount; i++)
-            owners[Input.GetTouch(i).fingerId] = 0;
+        for (int i = 0; i < GameFingers.Count; i++)
+            owners[GameFingers.Get(i).fingerId] = 0;
     }
 
     /// <summary>Once a frame: which player each finger on the screen belongs to.</summary>
@@ -70,16 +70,16 @@ public static class TouchPaddles
         if (readFrame == Time.frameCount)
             return;
         readFrame = Time.frameCount;
-        if (Input.touchCount == 0)
+        if (GameFingers.Count == 0)
         {
             if (owners.Count > 0)
                 owners.Clear();
             return;
         }
         fingerSeen = true;
-        for (int i = 0; i < Input.touchCount; i++)
+        for (int i = 0; i < GameFingers.Count; i++)
         {
-            Touch touch = Input.GetTouch(i);
+            Touch touch = GameFingers.Get(i);
             if (touch.phase == TouchPhase.Ended || touch.phase == TouchPhase.Canceled)
                 owners.Remove(touch.fingerId);
             else if (touch.phase == TouchPhase.Began || !owners.ContainsKey(touch.fingerId))
