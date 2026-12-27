@@ -111,3 +111,11 @@ Leo said yes on 2026-12-26.
 8. With a gamepad: push the stick down (moving a paddle), press Start and keep the stick down. PAUSED opens and RESUME stays selected. Let go of the stick and push it again: it goes to EXIT.
 9. With a gamepad: F2, hold Start, F2 again, let go of Start: no pause.
 10. F2, then click at the far right of the screen: the panel closes. With the pause open, F2 and a click on RESUME: only the panel closes; the next click resumes.
+
+## No sound on an iPhone: a line under TAP TO PLAY (#WEB-SILENT1)
+
+- **Why:** Leo heard nothing on his iPhone. It was in silent mode, which mutes web games without saying so. With it off, the game sounds.
+- **Now:** on an iPhone or iPad, under TAP TO PLAY: "No sound? Turn off silent mode.", "¿No suena? Quita el modo silencio." in Spanish. On Android and on a computer it does not show.
+- **Why not force the sound:** it could stop the player's own music, or play aloud where it should not.
+- **File:** `Assets/WebGLTemplates/Itch Embed/index.html`. Nothing inside the game changed.
+- **Checked:** the page opened as a pretend iPhone: the line is there. As a pretend Android phone in two of the games: it is not. Not seen on an iPad.
