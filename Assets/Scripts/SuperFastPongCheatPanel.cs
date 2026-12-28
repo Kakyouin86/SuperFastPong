@@ -553,9 +553,9 @@ public class SuperFastPongCheatPanel : MonoBehaviour
             case Cheat.PointP2: return "P2 +1";
             case Cheat.ResetScore: return "Reset score";
             case Cheat.ServeAgain: return "Serve again";
-            case Cheat.SpeedUp: return IsOn(cheat) ? "Speed-up: Off" : "Speed-up: on";
-            case Cheat.AutoP1: return IsOn(cheat) ? "Auto P1: On" : "Auto P1: off";
-            case Cheat.AutoP2: return IsOn(cheat) ? "Auto P2: On" : "Auto P2: off";
+            case Cheat.SpeedUp: return IsOn(cheat) ? "Speed-up: Off" : "Speed-up: On";
+            case Cheat.AutoP1: return IsOn(cheat) ? "Auto P1: On" : "Auto P1: Off";
+            case Cheat.AutoP2: return IsOn(cheat) ? "Auto P2: On" : "Auto P2: Off";
             case Cheat.HideUi: return IsOn(cheat) ? "UI: hidden" : "UI: shown";
             default: return cheat.ToString();
         }
