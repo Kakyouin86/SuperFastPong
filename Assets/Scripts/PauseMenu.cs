@@ -303,7 +303,7 @@ public class PauseMenu : MonoBehaviour
     public void ButtonSelected(GameObject button)
     {
         selected = button;
-        if (!quiet && !exiting)
+        if (!quiet && !exiting && !GameFingerHover.Quiet)   // (2026-12-28 #FINGER-HOVER1) a finger does not hover
             Play(hoverSound);
     }
 

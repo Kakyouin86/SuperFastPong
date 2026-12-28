@@ -166,6 +166,7 @@ public class SuperFastPongCheatPanel : MonoBehaviour
 
     private void LateUpdate()
     {
+        GameOpenPanel.Keep(ref _drawer, this, open, DrawPanel);
         // The panel needs the pointer.
         if (open)
         {
@@ -298,7 +299,10 @@ public class SuperFastPongCheatPanel : MonoBehaviour
         Debug.Log("[Cheats] Panel closed with " + how + ".");
     }
 
-    private void OnGUI()
+    // (2026-12-28 #GUI-OPEN1) Drawn by a component that is on only while the panel is open: closed, it costs nothing.
+    private GameOpenPanel _drawer;
+
+    private void DrawPanel()
     {
         if (!open)
             return;
@@ -323,11 +327,11 @@ public class SuperFastPongCheatPanel : MonoBehaviour
 
         GUILayout.BeginArea(new Rect(window.x, window.y, WindowWidth * 2f + 8f, VirtualHeight - window.y));
         GUILayout.BeginHorizontal();
-        DrawPanelBox(string.Format("CHEATS  ({0} / Esc / click outside)", CheatKeyName), DrawWindow);
+        DrawPanelBox(string.Format("Cheats  ({0} / Esc / click outside)", CheatKeyName), DrawWindow);
         if (showScenes)
         {
             GUILayout.Space(8f);
-            DrawPanelBox("GO TO SCENE", DrawScenesWindow);
+            DrawPanelBox("Go to scene", DrawScenesWindow);
         }
         GUILayout.EndHorizontal();
         GUILayout.EndArea();
@@ -549,10 +553,10 @@ public class SuperFastPongCheatPanel : MonoBehaviour
             case Cheat.PointP2: return "P2 +1";
             case Cheat.ResetScore: return "Reset score";
             case Cheat.ServeAgain: return "Serve again";
-            case Cheat.SpeedUp: return IsOn(cheat) ? "Speed-up: OFF" : "Speed-up: on";
-            case Cheat.AutoP1: return IsOn(cheat) ? "Auto P1: ON" : "Auto P1: off";
-            case Cheat.AutoP2: return IsOn(cheat) ? "Auto P2: ON" : "Auto P2: off";
-            case Cheat.HideUi: return IsOn(cheat) ? "UI: HIDDEN" : "UI: shown";
+            case Cheat.SpeedUp: return IsOn(cheat) ? "Speed-up: Off" : "Speed-up: on";
+            case Cheat.AutoP1: return IsOn(cheat) ? "Auto P1: On" : "Auto P1: off";
+            case Cheat.AutoP2: return IsOn(cheat) ? "Auto P2: On" : "Auto P2: off";
+            case Cheat.HideUi: return IsOn(cheat) ? "UI: hidden" : "UI: shown";
             default: return cheat.ToString();
         }
     }
@@ -603,16 +607,16 @@ public class SuperFastPongCheatPanel : MonoBehaviour
                 break;
             case Cheat.SpeedUp:
                 speedUpOff = !speedUpOff;
-                p.Say(speedUpOff ? "Speed-up OFF: the ball keeps its speed on every bounce. This Play only."
+                p.Say(speedUpOff ? "Speed-up Off: the ball keeps its speed on every bounce. This Play only."
                                  : "Speed-up back on: x1.3 per bounce (the ball's Difficulty Multiplier).");
                 break;
             case Cheat.AutoP1:
                 autoP1 = !autoP1;
-                p.Say(autoP1 ? "Auto P1 ON: the left paddle plays by itself, perfectly. This Play only." : "Auto P1 off: W / S again.");
+                p.Say(autoP1 ? "Auto P1 On: the left paddle plays by itself, perfectly. This Play only." : "Auto P1 off: W / S again.");
                 break;
             case Cheat.AutoP2:
                 autoP2 = !autoP2;
-                p.Say(autoP2 ? "Auto P2 ON: the right paddle plays by itself, perfectly. This Play only." : "Auto P2 off: the arrows again.");
+                p.Say(autoP2 ? "Auto P2 On: the right paddle plays by itself, perfectly. This Play only." : "Auto P2 off: the arrows again.");
                 break;
             case Cheat.HideUi:
                 p.SetHideUi(!hideUi);
@@ -713,9 +717,9 @@ public class SuperFastPongCheatPanel : MonoBehaviour
             case Cheat.PointP2: return "One point for the right player. The ball in play goes on.";
             case Cheat.ResetScore: return "Both scores back to 0. The ball in play goes on.";
             case Cheat.ServeAgain: return "Takes the ball away and serves a new one at the centre, at the start speed. No point.";
-            case Cheat.SpeedUp: return "ON: the ball keeps its speed on every bounce (no x1.3). This Play only.";
-            case Cheat.AutoP1: return "ON: the left paddle follows the ball by itself and never misses. With Auto P2 the ball gets very fast: the test for the Fast Ball Guard.";
-            case Cheat.AutoP2: return "ON: the right paddle follows the ball by itself and never misses.";
+            case Cheat.SpeedUp: return "On: the ball keeps its speed on every bounce (no x1.3). This Play only.";
+            case Cheat.AutoP1: return "On: the left paddle follows the ball by itself and never misses. With Auto P2 the ball gets very fast: the test for the Fast Ball Guard.";
+            case Cheat.AutoP2: return "On: the right paddle follows the ball by itself and never misses.";
             case Cheat.HideUi: return "Hides the scores, the version and the icons for clean shots. Click again to show them.";
         }
         return "";
@@ -877,7 +881,7 @@ public class SuperFastPongCheatPanel : MonoBehaviour
         }
         if (!firstHeader) GUILayout.Space(8);
         firstHeader = false;
-        GUILayout.Label(label.ToUpperInvariant(), headerStyle);
+        GUILayout.Label(label, headerStyle);
     }
 
     /// <summary>The status line, also written to the log.</summary>
