@@ -19,6 +19,9 @@ public class PauseMenuButton : MonoBehaviour, IPointerEnterHandler, ISelectHandl
     private void Awake()
     {
         button = GetComponent<Button>();
+        // (2026-12-28 #MENU-PRESS1, #MENU-BLINK1) A press is seen before it does its action; EXIT blinks while its sound lasts. The sound
+        // is heard at once: its listener goes after Hold.
+        GameButtonPress.Hold(button, menu.clickSound != null ? menu.clickSound.length : 0f, "Exit");
         button.onClick.AddListener(menu.PlayClick);
     }
 

@@ -102,12 +102,14 @@ public class PauseMenu : MonoBehaviour
             return;
         if (Input.GetKeyDown(SuperFastPongSettings.PauseKey) || start)
         {
+            bool closes = paused && !counting;
             if (counting)
                 BackToMenu();
             else if (paused)
                 Resume();
             else
                 Pause();
+            Play(closes ? SuperFastPongSettings.Current.pauseCloseSound : SuperFastPongSettings.Current.pauseOpenSound);   // (2026-12-28 #PAUSE-SOUND1)
             return;
         }
         if (counting)
@@ -120,7 +122,7 @@ public class PauseMenu : MonoBehaviour
                 ShowCount();
             return;
         }
-        if (!paused || EventSystem.current == null)
+        if (!paused || EventSystem.current == null || GameButtonPress.Busy)
             return;
 
         if (EventSystem.current.currentSelectedGameObject == null)
@@ -273,7 +275,8 @@ public class PauseMenu : MonoBehaviour
 
     private IEnumerator ExitAfterTheClick()
     {
-        yield return new WaitForSecondsRealtime(clickSound != null ? Mathf.Min(clickSound.length, LongestExitWait) : 0f);
+        // (2026-12-28 #MENU-BLINK1) The button already blinked while the click was heard.
+        yield return new WaitForSecondsRealtime(clickSound != null ? Mathf.Max(0f, Mathf.Min(clickSound.length, LongestExitWait) - GameButtonPress.LastSeconds) : 0f);
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #elif UNITY_WEBGL

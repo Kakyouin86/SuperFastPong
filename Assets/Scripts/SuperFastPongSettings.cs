@@ -163,6 +163,11 @@ public class SuperFastPongSettings : ScriptableObject
     public OnOff pauseWhenHidden = OnOff.On;
     [Tooltip("Volume of the hover and click sounds of the pause, 0 to 1 (0 = silent). Live in Play.")]
     [Range(0f, 1f)] public float menuVolume = 0.7f;
+    // (2026-12-28 #PAUSE-SOUND1)
+    [Tooltip("Played when the pause opens, at the volume of the other menu sounds. Empty = silent. Live in Play.")]
+    public AudioClip pauseOpenSound;
+    [Tooltip("Played when the pause closes with its key (the button Resume has its own sound). Empty = silent. Live in Play.")]
+    public AudioClip pauseCloseSound;
 
     [Header("Social icons")]
     [Tooltip("The itch.io, Instagram and YouTube icons at the bottom right of the game screen (this game has no menu, so they sit on the field). Hidden (default) or Shown. "
