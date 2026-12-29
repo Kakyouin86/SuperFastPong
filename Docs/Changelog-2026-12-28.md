@@ -68,10 +68,11 @@ The version is the same. Nothing was published.
 
 - **Reported by Leo,** in every game: touching the screen while the game loads skips "Osaka Studios".
 - **Why:** the taps made during the load wait, and arrive all together when the game starts. The logo took them as a press.
-- **Now:** on a phone or tablet the logo is seen for 1.5 seconds before a tap can skip it. On a computer nothing changes.
+- **Now:** on a phone or tablet the taps that arrive in the first 5 frames of the logo, or in its first 0.2 seconds, do nothing. On a computer nothing changes.
+- **Later the same day** (#OSAKA-ONETAP1): at first the wait was 1.5 seconds, and Leo had to tap two or three times. Now one tap on the logo is enough.
 - **To change it:** the logo's scene, the object with OsakaStudios: Skip Ready Seconds. 0 = as before.
 - **Where:** `OsakaStudios.cs`.
-- **Checked:** a web build in Chrome. At phone size, tapping without stop while it loads: the logo stays, and a later tap skips it. At computer size, a click in the first second still skips it. Not checked on an iPhone yet.
+- **Checked:** a web build in Chrome. At phone size, tapping without stop while it loads: the logo stays, and a later tap skips it. At computer size, a click in the first second still skips it. Not checked on an iPhone yet. With the shorter wait, again: the taps of the load do nothing, and one tap on the logo skips it.
 
 ## The notes of the first screen, all of one size (#WEB-TEXTSIZE1)
 
@@ -88,3 +89,11 @@ The version is the same. Nothing was published.
 - **Now:** the button sounds like the key. RESUME keeps its own sound. With the keys nothing changes.
 - **Where:** `PauseMenu.cs`.
 - **Checked:** a web build in Chrome, listening to what the page plays. At phone size: the button on the screen and RESUME sound. At computer size: Esc sounds once to open and once to close. Not checked on an iPhone yet.
+
+## The short sounds, whole on an iPhone (#WEB-SHORTSFX1)
+
+- **Reported by Leo** on his iPhone: the confirm sound of the menus is hardly heard, as if a second of it came out in a tenth; the effects in general are weak.
+- **Why:** Unity's sound files do not say how much silence was put before each sound. Safari takes the usual number of Apple and cuts the first 0.05 seconds. A short sound has almost everything there. Chrome cuts nothing, so it was never heard on a computer.
+- **Now:** on an iPhone or iPad the page measures the cut with a test click, opens every sound of up to 20 seconds with some silence before it, and takes that silence off. Songs are left alone. If nothing is cut, nothing is done. A computer and the other phones do not enter here.
+- **Where:** `Assets/WebGLTemplates/Itch Embed/index.html`.
+- **Checked:** in a Chrome made to cut the sounds in the same way: five sounds of two web builds of the studio come out as in the file, in time and in loudness. The sounds of this game were not listened to one by one. **To be heard:** a real iPhone.
