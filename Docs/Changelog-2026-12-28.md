@@ -48,3 +48,11 @@ The version is the same. Nothing was published.
 - **The blink** of a button that changes the scene, or closes the game, is 0.35 seconds now: it follows the length of the sound.
 - **Where:** Click Sound of the Pause Menu (scene 01) and `PauseMenu.cs`.
 - **Checked:** the code and the files, by reading. **Not heard yet** in a build.
+
+## Every button of the menus blinks, always (#MENU-BLINK2)
+
+- **Asked by Leo:** some buttons blinked and others only looked pressed. If it blinks, it always blinks.
+- **Now:** the buttons of the pause. The ones that stay in the menu blink for 0.35 seconds and then act. The ones that leave go on while their sound lasts, as before.
+- **To change it:** the times are at the top of `GameButtonPress.cs`.
+- **Where:** `GameButtonPress.cs`.
+- **Checked:** by a script in a copy, with the keys and with a click held for 1 second: the pause. Not on a real phone.
