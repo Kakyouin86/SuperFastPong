@@ -2,11 +2,11 @@
 
 **NOT POSTED.** It goes up with the 3.01 builds. Leo: "anda actualizando los devlogs. A TODOS los juegos les ponemos xx.01 en su version".
 
-**Before posting:** the gamepads and the vibration felt on real ones (Leo has already approved the match on his iPhone). "Mobile friendly": **yes** (Leo, 2026-12-25). Tick it on the itch.io page when these builds go up, not before (the build that is there now has no finger controls), and take out the line that says it does not run on phones.
+**Before posting:** the changes of 2026-12-28 played by hand and heard; the gamepads and the vibration felt on real ones (Leo has already approved the match on his iPhone). "Mobile friendly": **yes** (Leo, 2026-12-25). Tick it on the itch.io page when these builds go up, not before (the build that is there now has no finger controls), and take out the line that says it does not run on phones.
 
 **The page, the same day:** the text of `Marketing/Itch.io Page/Description (next build).html` with its "Last update" date in both languages, and the nine screenshots of `Marketing/Itch.io Screenshots`, 01 to 09.
 
-**Where every line comes from:** `Docs/`: Changelog-2026-12-24.md, Changelog-2026-12-25.md, Changelog-2026-12-26.md. Left out on purpose (tools, not for players): the cheat panel, the settings and the editor tools.
+**Where every line comes from:** `Docs/`: Changelog-2026-12-24.md, Changelog-2026-12-25.md, Changelog-2026-12-26.md, Changelog-2026-12-28.md. Left out on purpose (tools, not for players): the cheat panel, the settings and the editor tools.
 
 **Post type:** Update. **Tags:** pong, 2players, update.
 
@@ -29,6 +29,7 @@ Con joystick
 
 En todos lados
 - Pausa con Esc: seguir o salir, y una cuenta de un segundo para volver.
+- La pausa suena al abrirla y al cerrarla. Sus botones titilan al apretarlos.
 - La pelota se mueve suave en cualquier monitor.
 - La pelota rápida ya no atraviesa una paleta apretada contra la pared.
 
@@ -50,6 +51,7 @@ With a gamepad
 
 Everywhere
 - Pause with Esc: resume or exit, and a one second countdown to come back.
+- The pause has a sound when it opens and when it closes. Its buttons blink when you press them.
 - The ball moves smoothly on any monitor.
 - A fast ball no longer goes through a paddle pressed against the wall.
 ```
