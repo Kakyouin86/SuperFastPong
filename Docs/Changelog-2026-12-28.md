@@ -47,7 +47,7 @@ The version is the same. Nothing was published.
 - **Before:** `UI Confirm (Confirm 09) - 01.mp3`, kept beside it as (Not Used).
 - **The blink** of a button that changes the scene, or closes the game, is 0.35 seconds now: it follows the length of the sound.
 - **Where:** Click Sound of the Pause Menu (scene 01) and `PauseMenu.cs`.
-- **Checked:** the code and the files, by reading. **Not heard yet** in a build.
+- **Checked:** in a web build: RESUME plays it. Exit was not tried.
 
 ## Every button of the menus blinks, always (#MENU-BLINK2)
 
@@ -63,3 +63,28 @@ The version is the same. Nothing was published.
 - **Now they tell:** the sound of the pause and the buttons that blink.
 - **Where:** `Marketing/`.
 - **Checked:** each line against the sections of this file. The texts wait for the next builds.
+
+## A tap made while the game loads does not skip the studio's logo (#OSAKA-EARLYTAP1)
+
+- **Reported by Leo,** in every game: touching the screen while the game loads skips "Osaka Studios".
+- **Why:** the taps made during the load wait, and arrive all together when the game starts. The logo took them as a press.
+- **Now:** on a phone or tablet the logo is seen for 1.5 seconds before a tap can skip it. On a computer nothing changes.
+- **To change it:** the logo's scene, the object with OsakaStudios: Skip Ready Seconds. 0 = as before.
+- **Where:** `OsakaStudios.cs`.
+- **Checked:** a web build in Chrome. At phone size, tapping without stop while it loads: the logo stays, and a later tap skips it. At computer size, a click in the first second still skips it. Not checked on an iPhone yet.
+
+## The notes of the first screen, all of one size (#WEB-TEXTSIZE1)
+
+- **Reported by Leo:** on his iPhone "No sound? Turn off silent mode" was smaller than the other lines.
+- **Why:** Safari makes long lines of text bigger by itself, and leaves the short ones.
+- **Now:** Safari leaves them alone, and all of them are a little bigger (17, they were 15). Only on phones: a computer has no such screen.
+- **Where:** `Assets/WebGLTemplates/Itch Embed/index.html`.
+- **Checked** in a computer's browser with the size of a phone. Not on a real phone.
+
+## The pause button of the fingers sounds (#PAUSE-SOUND2)
+
+- **Reported by Leo,** on his iPhone: Pong's pause has no sound.
+- **Why:** the sound of #PAUSE-SOUND1 was only in the key and the gamepad. The button on the screen opened the pause by another way, in silence.
+- **Now:** the button sounds like the key. RESUME keeps its own sound. With the keys nothing changes.
+- **Where:** `PauseMenu.cs`.
+- **Checked:** a web build in Chrome, listening to what the page plays. At phone size: the button on the screen and RESUME sound. At computer size: Esc sounds once to open and once to close. Not checked on an iPhone yet.

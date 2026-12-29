@@ -108,7 +108,7 @@ public class PauseMenu : MonoBehaviour
             else if (paused)
                 Resume();
             else
-                Pause();
+                Open();
             Play(closes ? SuperFastPongSettings.Current.pauseCloseSound : SuperFastPongSettings.Current.pauseOpenSound);   // (2026-12-28 #PAUSE-SOUND1)
             return;
         }
@@ -181,7 +181,7 @@ public class PauseMenu : MonoBehaviour
             BackToMenu();
             return;
         }
-        Pause();
+        Open();
         Physics2D.simulationMode = SimulationMode2D.Script;   // the physics steps left in this frame do not move the match
     }
 
@@ -193,11 +193,18 @@ public class PauseMenu : MonoBehaviour
             EventSystem.current.SetSelectedGameObject(to.gameObject);
     }
 
-    /// <summary>Stops the match and its sounds and shows the menu.</summary>
+    /// <summary>The pause button of the fingers (its On Click): the same as the key, with its sound.</summary>
     public void Pause()
     {
         if (paused)
             return;
+        Open();
+        Play(SuperFastPongSettings.Current.pauseOpenSound);   // (2026-12-28 #PAUSE-SOUND2) it opened in silence
+    }
+
+    /// <summary>Stops the match and its sounds and shows the menu.</summary>
+    private void Open()
+    {
         paused = true;
         Time.timeScale = 0f;
         AudioListener.pause = true;
