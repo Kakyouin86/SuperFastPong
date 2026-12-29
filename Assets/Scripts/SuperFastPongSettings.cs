@@ -134,7 +134,7 @@ public class SuperFastPongSettings : ScriptableObject
     // Scene on the logo scene, which was on).
     [Header("Osaka Studios logo")]
     [Tooltip("How the Osaka Studios logo can be skipped. Key Button Or Click (default, as before) = any key, joystick button "
-        + "or mouse click. Key Or Button Only = clicks do not skip. No Skip = it always plays to the end. The Cheat Panel Key "
+        + "or mouse click, and one tap on a phone. Key Or Button Only = clicks do not skip. No Skip = it always plays to the end. The Cheat Panel Key "
         + "and clicks on the cheat panel never skip it. Live in Play.")]
     public OsakaStudios.SkipMode osakaStudiosSkip = OsakaStudios.SkipMode.KeyButtonOrClick;
 
