@@ -314,6 +314,7 @@ public class PauseMenu : MonoBehaviour
     public void PlayClick()
     {
         Play(clickSound);
+        Play(clickSound);   // (2026-12-28 #MENU-CONFIRM1) twice at once: this short one alone is lost under the music
     }
 
     private void Play(AudioClip clip)

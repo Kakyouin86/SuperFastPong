@@ -2510,7 +2510,7 @@ MonoBehaviour:
   countdownText: {fileID: 2132201620}
   menuAudio: {fileID: 740874793}
   hoverSound: {fileID: 8300000, guid: a6fc079986da0a84fa66ed15595af6d6, type: 3}
-  clickSound: {fileID: 8300000, guid: 9dc4152648d58064499b10a9ee32f9db, type: 3}
+  clickSound: {fileID: 8300000, guid: e3e22956f6ba4913ad4f28ae8489aeba, type: 3}
 --- !u!82 &740874793
 AudioSource:
   m_ObjectHideFlags: 0

@@ -39,3 +39,12 @@ The version is the same. Nothing was published.
 - **To change it:** the times are at the top of `GameButtonPress.cs`.
 - **Where:** `GameButtonPress.cs` (new), `PauseMenuButton.cs`, `PauseMenu.cs`, `SuperFastPongSettings.cs`.
 - **Checked:** by a script in a copy, every button of the pause: the sound at the press, the look, the time and the scene it goes to. Not on a real phone.
+
+## Another sound when a button is pressed (#MENU-CONFIRM1)
+
+- **Asked by Leo:** he likes this one more.
+- **Now:** `UI Confirm (Arcade Pulse) - 02.wav`, short (0.3 seconds). It sounds twice at once, because it is short and the music covered it.
+- **Before:** `UI Confirm (Confirm 09) - 01.mp3`, kept beside it as (Not Used).
+- **The blink** of a button that changes the scene, or closes the game, is 0.35 seconds now: it follows the length of the sound.
+- **Where:** Click Sound of the Pause Menu (scene 01) and `PauseMenu.cs`.
+- **Checked:** the code and the files, by reading. **Not heard yet** in a build.
