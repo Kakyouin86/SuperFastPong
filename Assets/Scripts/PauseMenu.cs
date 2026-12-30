@@ -65,7 +65,7 @@ public class PauseMenu : MonoBehaviour
     {
         if (touchPauseButton == null)
             return;
-        bool show = !paused && !exiting && TouchPaddles.InUse;
+        bool show = (!paused || counting) && !exiting && TouchPaddles.InUse;   // (2026-12-30 #RESUME-TOUCH1) back as the count after the pause starts
         if (touchPauseButton.gameObject.activeSelf != show)
             touchPauseButton.gameObject.SetActive(show);
     }
@@ -75,6 +75,7 @@ public class PauseMenu : MonoBehaviour
         instance = this;
         PageWasHidden();   // (2026-12-26 #AUTO-PAUSE1) hidden during the logo: that does not pause this match
         PongGamepads.Forget();   // (2026-12-26 #GAMEPAD3) nor does the Start that skipped it
+        TouchPaddles.LetGo();   // (2026-12-30 #REVIEW-PHONE1) nor does the tap that skipped it move a paddle: it was told here as a new finger, and the paddle started off its place
         if (menuAudio != null)
             menuAudio.ignoreListenerPause = true;
         if (pauseScreen != null)

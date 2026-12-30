@@ -1,0 +1,70 @@
+# Changelog 2026-12-30: the phone work read again, line by line
+
+The version is the same. Nothing was published. Asked by Leo: "revisa todo lo que hicimos en mobile... sin bugs, ni escapes, todo bien documentado".
+
+## What was read (#REVIEW-PHONE1)
+
+Every line of the finger paddles, the pause, the gamepads, the vibration, the page of the web build and its browser files, and every note about them. No crash, no button that stays pressed and no screen without a way out for a player with only fingers was found. What was found is below.
+
+## The tap that skips the logo does not move a paddle
+
+- **Before:** the logo scene reads no fingers, so the tap that skipped it was told to the match as a new finger in its first frame: the paddle of that side started a little off its place.
+- **Now:** the match lets go of every finger it finds when it starts.
+- **Where:** `PauseMenu.cs` (`Awake`, `TouchPaddles.LetGo`).
+- **Checked:** by reading and by compiling. Not on a phone.
+
+## A browser that refuses the sound still loads the game
+
+- **Before:** on a phone the page makes the sound output before anything else. If the browser refused it, the page stopped there: black, no TAP TO PLAY, no game.
+- **Now:** the refusal is caught and the game loads (without sound, as that browser wants).
+- **Where:** `Assets/WebGLTemplates/Itch Embed/index.html`.
+- **Checked:** the script of the page has no syntax error. A browser that refuses was not at hand.
+
+## The list of fingers of the page does not grow
+
+- **Before:** each tap stayed in the page's list until the game asked for the fingers. Where nobody asks (a scene that reads none, Touch Controls off) the list grew with every tap, and an old tap could be told later as a new one.
+- **Now:** past 24 waiting, the ones already lifted are dropped.
+- **Where:** `Assets/Plugins/WebGL/GameFingers.jslib`.
+
+## Gamepads the page may not ask for
+
+- A frame that is not allowed to ask the browser for gamepads now gives "none"; before, the error went into the game once a second.
+- **Where:** `Assets/Plugins/WebGL/GameGamepads.jslib`.
+
+## The pause button of the fingers are back as the count after the pause starts (#RESUME-TOUCH1)
+
+Leo, 2026-12-30: in the count after the pause "no saben dónde apretar".
+
+- **Before:** the pause button of the fingers stayed hidden until the count reached zero, and came back as the game moved again.
+- **Now:** it is on the screen from the first moment of the count. The game is still stopped; touched during the count, it opens the menu again as before.
+- **Where:** ``PauseMenu.cs` (`ShowTouchButton`)`.
+- **Checked:** by reading and by compiling. Not on a phone.
+
+## No button in the middle of the screen (#FULLSCREEN-SIDE1)
+
+Leo, 2026-12-30: "No quiero botones EN EL CENTRO DE LA PANTALLA en ningun juego."
+
+- **Before:** the pause button of the fingers was at the top, right of the middle (124 from the centre of a 640 wide picture), and the full-screen button of the page left of the middle.
+- **Now:** the pause button is in the top right corner of the picture (284 from the centre), and the full-screen button to its left, on a screen of any shape (its place follows the 16:9 picture, as the pause button does).
+- **Where:** `Assets/Scenes/01 - Game.unity` (`Touch Pause Button`), `Assets/WebGLTemplates/Itch Embed/index.html` (`#full-screen`).
+- **To be seen by Leo:** both, on a phone, over the field.
+- **Checked:** by reading. Not seen.
+
+## A phone that says it is a computer is still a phone (#DESKTOP-SITE1)
+
+Leo, 2026-12-30: Chrome on Android with "Desktop site" ticked. "Arreglá si hay que arreglar", the same in every game.
+
+- **Before:** with "Desktop site" ticked, Chrome on Android says it is a computer (an iPad says so always). The page had two answers: the tap to play and the full screen button asked the touch screen and came; the phone picture, the loading bar and the sound care asked the browser's name and did not. The game (`Application.isMobilePlatform`) only heard the browser's name: no buttons on the screen until a finger touched the game, and everything else for phones (pause when the page hides, the phone pace, the texts for fingers) stayed off, on an iPad only half on.
+- **Now:** one answer, asked once in the page (`fingerDevice`): the browser says phone or tablet, or it is an iPad, or it has a touch screen and its main pointer is a finger (`pointer: coarse`). Every part of the page reads it, and before the game starts it is handed to Unity, so `Application.isMobilePlatform` says the same in every script: such a phone or tablet plays as the same one without the tick. A computer with mouse and keys sees no change, a laptop with a touch screen and a mouse is still a computer. The rules for the iPhone alone (no full screen button, the silent mode line) are as they were.
+- **Where:** `Assets/WebGLTemplates/Itch Embed/index.html` (`fingerDevice`, `window.gameFingerDevice`), `Assets/Plugins/WebGL/GamePageHidden.jslib` (`GamePageWasHidden__postset`, `phone`). No C# changed.
+- **Checked:** by reading (the page's script parses; Unity's own `SystemInfo.js` and loader of this version read to see where `isMobilePlatform` comes from). Not built, not on a phone: to try on Android with "Desktop site" ticked and on an iPad.
+
+## Known, left as it is (for Leo to decide)
+
+1. **A goal with one player on a gamepad and the other on fingers does not vibrate the phone** (`PongVibration.cs`: the phone only when nobody has a gamepad). `Changelog-2026-12-25.md` says "felt by both": true for two gamepads, or for two players with fingers.
+2. **A call that comes in the 0.35 s blink of RESUME:** on return the count runs and the match goes on. Very unlikely.
+3. **Windows, a gamepad that is not an Xbox one first and an Xbox one second:** the hit of player 1 can shake the gamepad of player 2.
+4. **A load error inside itch shows nothing** (the browser hides the message of a frame): only a bar that stops.
+5. **Social Icons = Shown:** a tap on an icon also moves the right paddle. Not the default.
+6. **Diagnostics are off in a phone's browser** (#DIAG-PHONE1, 2026-12-27), against the rule "always on, every build". Leo to say which wins.
+7. Notes behind the code: this README does not tell of the web page (TAP TO PLAY, its languages, the full-screen button) nor of Pause Open / Close Sound; `Changelog-2026-12-26.md` (#WEB-SILENT1) says the silent-mode line shows on every iPhone, and since #WEB-RINGER1 it shows only where the browser cannot be told. `GameVibrationPhoneCan` and `GameVibrationStop` of the browser file are used by nothing.

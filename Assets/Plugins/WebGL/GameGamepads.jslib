@@ -1,14 +1,15 @@
 // (2026-12-25 #GAMEPAD1) The gamepads as the browser gives them, in its standard layout.
+// (2026-12-30 #REVIEW-PHONE1) A frame that is not allowed to ask for gamepads gives none, and no error goes into the game.
 mergeInto(LibraryManager.library, {
   $GameGamepad: function (pad) {
-    var all = navigator.getGamepads ? navigator.getGamepads() : [];
+    var all = (function () { try { return (navigator.getGamepads && navigator.getGamepads()) || []; } catch (refused) { return []; } })();
     for (var i = 0; i < all.length; i++)
       if (all[i] && all[i].connected && pad-- === 0) return all[i];
     return null;
   },
 
   GameGamepadCount: function () {
-    var all = navigator.getGamepads ? navigator.getGamepads() : [], count = 0;
+    var all = (function () { try { return (navigator.getGamepads && navigator.getGamepads()) || []; } catch (refused) { return []; } })(), count = 0;
     for (var i = 0; i < all.length; i++) if (all[i] && all[i].connected) count++;
     return count;
   },
