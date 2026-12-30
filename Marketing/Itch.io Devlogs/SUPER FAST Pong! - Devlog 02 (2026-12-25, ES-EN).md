@@ -21,10 +21,10 @@ Jugalo en el celu, de a dos en la misma pantalla.
 
 En el celular
 - La mitad izquierda de la pantalla mueve una paleta y la derecha la otra. La paleta sigue a tu dedo.
-- Botón de pausa en pantalla, y la cancha llega hasta los bordes en pantallas anchas.
+- Botón de pausa en pantalla y la cancha llega hasta los bordes en pantallas anchas.
 - En iPhone, tocá la pantalla una vez al empezar para que haya sonido.
 - Si te llaman o cambiás de app, el juego queda en pausa y en silencio.
-- El botón de pausa está en la esquina de arriba a la derecha, y el de pantalla completa a su lado: nada en el medio de la cancha.
+- El botón de pausa está en la esquina de arriba a la derecha y el de pantalla completa a su lado: nada en el medio de la cancha.
 - El botón de pausa ya está en pantalla durante la cuenta para volver.
 - El toque que saltea el logo ya no mueve una paleta.
 - Los celulares que piden el sitio para computadoras también tienen los controles para los dedos.
@@ -35,7 +35,7 @@ Con joystick
 - Vibra al pegarle a la pelota y con cada gol. En Android vibra el celular.
 
 En todos lados
-- Pausa con Esc: seguir o salir, y una cuenta de un segundo para volver.
+- Pausa con Esc: seguir o salir y una cuenta de un segundo para volver.
 - La pausa suena al abrirla y al cerrarla. Sus botones titilan al apretarlos.
 - La pelota se mueve suave en cualquier monitor.
 - La pelota rápida ya no atraviesa una paleta apretada contra la pared.
@@ -48,7 +48,7 @@ Play it on your phone, two players on the same screen.
 
 On a phone
 - The left half of the screen moves one paddle and the right half the other. The paddle follows your finger.
-- A pause button on screen, and the court reaches the edges on wide screens.
+- A pause button on screen and the court reaches the edges on wide screens.
 - On an iPhone, tap the screen once at the start to get the sound.
 - If you get a call or switch apps, the game waits on pause, in silence.
 - The pause button is in the top right corner, with the full-screen button beside it: nothing in the middle of the court.
@@ -62,7 +62,7 @@ With a gamepad
 - It vibrates when you hit the ball and with every goal. On Android the phone vibrates.
 
 Everywhere
-- Pause with Esc: resume or exit, and a one second countdown to come back.
+- Pause with Esc: resume or exit and a one second countdown to come back.
 - The pause has a sound when it opens and when it closes. Its buttons blink when you press them.
 - The ball moves smoothly on any monitor.
 - A fast ball no longer goes through a paddle pressed against the wall.
