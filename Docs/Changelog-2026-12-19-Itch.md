@@ -6,7 +6,7 @@ itch.io: tonight's builds uploaded in place, the hidden v2.0 files deleted, no d
 ```
 
 ### Description
-Leo, 2026-12-19: "anda actualizando todo MENOS BIO SIEGE Y RACER X. TODOS." then "podes subir Racer X tambien".
+Leo, 2026-12-19: "anda actualizando todo".
 
 - **Uploaded:** the four zips Leo built after midnight in `Builds/` (`SUPER FAST Pong! v3.0 (Windows / Mac / Linux / Web).zip`) are on https://osakastudios.itch.io/super-fast-pong. Same names, so itch replaced each row in place; Windows, macOS and Linux kept their platform ticks.
 - **Web:** itch drops the "played in the browser" tick on a replace; ticked again, then Save. Frame 960 x 540 kept. The public page plays the new upload (id 21606167).

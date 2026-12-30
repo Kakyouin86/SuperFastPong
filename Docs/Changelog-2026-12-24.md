@@ -56,7 +56,7 @@ Everything done in this game in 2026, checked again, and what applies or not: [C
 - **Hierarchy colours:** a project without `Assets/Scenes` is searched in all of Assets. (`HierarchyColorDrawer.cs`)
 - **Trailer Tools:** a comment only. (`GameTrailerTools.cs`)
 
-**Fonts (#FONTS-EVEN1).** Four new ones in `Assets/Fonts/Not Used`, with their shared GUIDs: Nintendo NES Font v2, Racer X Arcade, Racer X Big v2, Racer X Upright. The other 112 were already the same files. The game still uses Press Start 2: it looks the same.
+**Fonts (#FONTS-EVEN1).** Four new ones in `Assets/Fonts/Not Used`, with their shared GUIDs: Nintendo NES Font v2, display font Arcade, display font Big v2, display font Upright. The other 112 were already the same files. The game still uses Press Start 2: it looks the same.
 
 **F2 panel.** While it is open the match goes on, but the game gets no mouse or keys.
 
