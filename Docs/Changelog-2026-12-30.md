@@ -68,3 +68,7 @@ Leo, 2026-12-30: Chrome on Android with "Desktop site" ticked. "Arreglá si hay 
 5. **Social Icons = Shown:** a tap on an icon also moves the right paddle. Not the default.
 6. **Diagnostics are off in a phone's browser** (#DIAG-PHONE1, 2026-12-27), against the rule "always on, every build". Leo to say which wins.
 7. Notes behind the code: this README does not tell of the web page (TAP TO PLAY, its languages, the full-screen button) nor of Pause Open / Close Sound; `Changelog-2026-12-26.md` (#WEB-SILENT1) says the silent-mode line shows on every iPhone, and since #WEB-RINGER1 it shows only where the browser cannot be told. `GameVibrationPhoneCan` and `GameVibrationStop` of the browser file are used by nothing.
+
+## The itch page says today as its last update (#ITCH-LASTUPDATE-1230)
+
+Leo: "Hoy vamos a actualizar todos los itch asi que documenta hoy como last update en todos". In `Marketing/Itch.io Page/Description (next build).html`, the text to paste on itch: "Última actualización: 30 de diciembre de 2026." and "Last update: December 30, 2026." (both languages). The copy/paste page for the upload was made again with it.
