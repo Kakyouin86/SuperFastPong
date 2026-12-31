@@ -90,3 +90,11 @@ Leo: "Todos con fecha. Mantengamos UN formato para repo y ejecutable". The copie
 |---|---|
 | `SUPER FAST Pong! - Project v3.0 (GitHub, 2026-12-19).zip` | `SUPER FAST Pong! - Project v3.0 (GitHub).zip` |
 | `SUPER FAST Pong! - Build v3.0 (Windows, 2026-12-19).zip` | unchanged |
+
+## itch.io: v3.01 up, devlog 02 posted (#ITCH-UP-301)
+
+- **Files:** the four `SUPER FAST Pong! v3.01` zips (Windows 25635318, Mac 35508367, Linux 40211952, Web 7896435 bytes) uploaded; sizes on itch equal the ones in `Builds/`. Built 20:43–21:26, after the last commit of the game. Windows, Mac and Linux visible with their platform; Web played in the browser at 960x540, **Mobile friendly** on, fullscreen button on. The four v3.0 rows deleted.
+- **Description:** the new one ("¡Ahora también en el celular!" / "Now on your phone too!"); the old "¡No anda en celulares!" line is gone. Last update: December 30, 2026.
+- **Screenshots:** the three that were on itch were `Not Used` 15, 16 and 17 (same md5), deleted. `Itch.io Screenshots` 01–09 uploaded one by one; all nine checked on the public page by md5, in order.
+- **Devlog 02** posted: https://osakastudios.itch.io/super-fast-pong/devlog/1942396 (Update; tags pong, 2players, update).
+- itch.io failed several times this evening (522, 500, 521): the first upload of the zips and the first screenshot uploads did not go through and were done again.
