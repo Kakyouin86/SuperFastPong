@@ -80,3 +80,13 @@ Leo: "no esta reflejando la NUEVA VERSION que vamos a buildear. Deberia tomar si
 - **Before:** Tools ▸ Build opened with the last version typed in that window (kept in EditorPrefs); Project Settings ▸ Version was used only the first time. After the .01 bump of 2026-12-25 the window still offered the old number, so the zips came out with the old version in their names.
 - **Now:** the window (and the batch build without `-buildVersion`) always starts from Project Settings ▸ Version, and the typed version is no longer remembered. Name, folder, platforms and zip are still remembered as before.
 - File: `BuildAllPlatformsTools.cs` (the same file in every game).
+
+
+## Archive copies outside the repo: names with version and date (#ARCHIVE-NAMES1)
+
+Leo: "Todos con fecha. Mantengamos UN formato para repo y ejecutable". The copies kept in `C:\Leo\Coding\Projects & Assets\Project Files & Misc\SUPER FAST Pong!` now follow one format: `SUPER FAST Pong! - Build [Label] vX (Platform, YYYY-MM-DD).zip` and `SUPER FAST Pong! - Project [Label] vX (GitHub, YYYY-MM-DD).zip`. A project zip carries the date of the last commit inside it; a version is read from the zip itself (ProjectSettings or the game settings), never guessed. Old copies replaced by a newer one went to the Recycle Bin.
+
+| Now | Before 2026-12-30 |
+|---|---|
+| `SUPER FAST Pong! - Project v3.0 (GitHub, 2026-12-19).zip` | `SUPER FAST Pong! - Project v3.0 (GitHub).zip` |
+| `SUPER FAST Pong! - Build v3.0 (Windows, 2026-12-19).zip` | unchanged |
