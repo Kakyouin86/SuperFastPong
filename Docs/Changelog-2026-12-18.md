@@ -13,7 +13,7 @@
   - `ProjectSettings`: Force Single Instance on (a second copy of the game does not open).
   - **For the web frame on itch:** the frame is 960 x 600 (16:10), so with Exact 16x9 the game shows thin black bars above and below. With the rebuild uploaded, the frame goes to **960 x 540** (16:9) so the picture fills it.
   - If it fails: Settings > Screen = Fill Screen (as v3.0 on itch).
-- **#PONG-DEVLOG1** Devlog v3.0 posted on itch (ES / EN, for players): https://osakastudios.itch.io/super-fast-pong/devlog/1876179 . Text in `Marketing/Itch.io Devlogs/SUPER FAST Pong! - Devlog 01 (2026-12-18, ES-EN).md` (also in the shared marketing repo).
+- **#PONG-DEVLOG1** Devlog v3.0 posted on itch (ES / EN, for players): https://osakastudios.itch.io/super-fast-pong/devlog/1876179/super-fast-pong-v30-la-pelota-ya-no-atraviesa-nada-the-ball-no-longer-goes-through-anything . Text in `Marketing/Itch.io Devlogs/SUPER FAST Pong! - Devlog 01 (2026-12-18, ES-EN).md` (also in the shared marketing repo).
 - **#PONG-SHOTS1** Three new screenshots: see Changelog-2026-12-17f.
 
 ### Added later on 2026-12-18 (docs only, nothing in the game changed)

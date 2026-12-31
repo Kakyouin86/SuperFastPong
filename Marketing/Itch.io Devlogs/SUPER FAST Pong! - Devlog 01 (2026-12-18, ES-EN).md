@@ -1,6 +1,6 @@
 # SUPER FAST Pong! — Devlog 01: v3.0 (2026-12-18, ES / EN)
 
-Leo, 2026-12-18: "Sí, escribila" (the v3.0 update note on itch). Posted 2026-12-18: https://osakastudios.itch.io/super-fast-pong/devlog/1876179. Written for players: only what changes when you play; the editor tools, infotips and logs of the revision are left out (they are in `Docs/Revision-Pong-2026-12-17.md`). Every line comes from the changelogs of 2026-12-16 / 17.
+Leo, 2026-12-18: "Sí, escribila" (the v3.0 update note on itch). Posted 2026-12-18: https://osakastudios.itch.io/super-fast-pong/devlog/1876179/super-fast-pong-v30-la-pelota-ya-no-atraviesa-nada-the-ball-no-longer-goes-through-anything. Written for players: only what changes when you play; the editor tools, infotips and logs of the revision are left out (they are in `Docs/Revision-Pong-2026-12-17.md`). Every line comes from the changelogs of 2026-12-16 / 17.
 
 **Post type:** Update. **Tags:** pong, 2players, update.
 

@@ -96,7 +96,7 @@ Leo: "Todos con fecha. Mantengamos UN formato para repo y ejecutable". The copie
 - **Files:** the four `SUPER FAST Pong! v3.01` zips (Windows 25635318, Mac 35508367, Linux 40211952, Web 7896435 bytes) uploaded; sizes on itch equal the ones in `Builds/`. Built 20:43–21:26, after the last commit of the game. Windows, Mac and Linux visible with their platform; Web played in the browser at 960x540, **Mobile friendly** on, fullscreen button on. The four v3.0 rows deleted.
 - **Description:** the new one ("¡Ahora también en el celular!" / "Now on your phone too!"); the old "¡No anda en celulares!" line is gone. Last update: December 30, 2026.
 - **Screenshots:** the three that were on itch were `Not Used` 15, 16 and 17 (same md5), deleted. `Itch.io Screenshots` 01–09 uploaded one by one; all nine checked on the public page by md5, in order.
-- **Devlog 02** posted: https://osakastudios.itch.io/super-fast-pong/devlog/1942396 (Update; tags pong, 2players, update).
+- **Devlog 02** posted: https://osakastudios.itch.io/super-fast-pong/devlog/1942396/super-fast-pong-v301-ahora-con-los-dedos-y-con-joystick-now-with-fingers-and-gamepads (Update; tags pong, 2players, update).
 - itch.io failed several times this evening (522, 500, 521): the first upload of the zips and the first screenshot uploads did not go through and were done again.
 
 ## Screenshot names: `<Game> - Screenshot - NN` (#SHOT-NAMES1, 2026-12-31)
@@ -130,3 +130,9 @@ Leo: "Todos con fecha. Mantengamos UN formato para repo y ejecutable". The copie
 - **Now:** in `Marketing/Itch.io Page`, the text live on itch.io has the plain name (`Description (itch).html`, or `Racer X - Itch Description.html`) and is byte-for-byte the one on itch. The texts before it moved to `Not Used`, with the next ladder number and " (Not Used)" (`- 01 (Older Text)`, `- 02 (Live Until 2026-12-30)`). Devlog notes that named the `(next build)` file now name the live one.
 - **Checked on itch.io, the same day:** only the three new zips, the nine pictures 01-09 in order, the new devlog first, the "Last update" date, Mobile friendly on, 960 x 540.
 - **How to undo:** `git revert` of this commit (renames only).
+
+## Devlog notes put right (#ITCH-FIX1, 2026-12-31)
+
+- **What (Leo, 2026-12-31: "Sí, corregilos"):** itch.io answers 404 to a devlog link without the title at the end. The devlog links of these notes are complete now.
+- **The note of the last devlog** still read as a list of things to do before posting: it says it is done.
+- **How to undo:** `git revert` of this commit (text only; nothing of the game changed).
