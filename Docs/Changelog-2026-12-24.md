@@ -133,5 +133,5 @@ The whole change and all the game's scripts read again. No bug found in the matc
 
 **To test (Leo)**
 
-14. Hold W, press Esc, let go of W, click RESUME. The left paddle should stay still. If it slides up a little by itself, tell Claude: Unity does not refresh that key's value while the game is stopped.
+14. Hold W, press Esc, let go of W, click RESUME. The left paddle should stay still. If it slides up a little by itself, tell the assistant: Unity does not refresh that key's value while the game is stopped.
 15. Settings: rest the mouse on Mouse Pointer and read the infotip.
