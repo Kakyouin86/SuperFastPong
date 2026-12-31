@@ -1,0 +1,79 @@
+139aefe956  f616ed5db6  The itch.io short description saved in the repository (#PROFILE-ORDER1, 2026-12-31)
+ca74db330e  771c244f3e  Screenshots named '<Game> - Screenshot - NN', as in every repository (2026-12-31)
+dbb0576a80  00a9f8a24a  itch.io: v3.01 up, devlog 02 posted (#ITCH-UP-301)
+558db6fb1b  ca9da83775  Docs: archive copies in Project Files & Misc named with version and date (#ARCHIVE-NAMES1)
+3a8c665a03  19c98847b6  Devlogs: no comma before y / and (Leo, 2026-12-30)
+0189b86598  cb2f0b56ae  Build window: version always from Project Settings (#BUILD-VER1, 2026-12-30)
+cc14e141c1  7f2631fecc  Itch page: last update 2026-12-30
+840e795f15  77397466c6  Phone review: fixes, finger buttons in the resume count, resume countdown setting, fingers on desktop-site phones, page texts (2026-12-30)
+8985a4d61e  ba51293f74  Notes: only this game in its notes and its Marketing (2026-12-30)
+ae91e052a1  c370a49baa  Editor: the first Play after a change no longer opens every prefab (2026-12-30)
+fbde4a175d  7cae92d3bc  Web step for phones: every sound of the list takes its change (2026-12-29)
+80faab79db  e04aec9cb2  What a phone needs goes into the Web build from inside the project (2026-12-29)
+f5d862c864  982e369f56  Web page: on a phone the loading bar gets to the end before it goes (2026-12-29)
+72c0b09553  188e08226d  Reviewed: phone fixes only on phones; notes and infotips up to date (2026-12-29)
+d610c1efeb  9b1e7aeaed  Web page: on an iPhone the game sounds in silent mode too (2026-12-29)
+47663167b5  11c3eaf3fa  Notes: what was seen in the new web build (2026-12-28)
+66c40f6d15  97355af4e1  Phone: one tap skips the logo from its first moment, and does not press the menu behind it (2026-12-28)
+a572c89954  e3e6dffdcb  Phone: the short sounds are whole on an iPhone; one tap skips the logo (2026-12-28) (2026-12-28)
+feff5d8ca7  f02f8a8c26  Phone: the pause button has its sound; a tap made while the game loads does not skip the logo (2026-12-28)
+fc94b0a2e9  244c27b01a  Devlog and page texts up to date, not posted (2026-12-28)
+ef18bd1190  db5f31ff0b  Every button of the menus blinks, always (2026-12-28)
+eaf34e4b21  551d834411  Another sound when a button is pressed (2026-12-28)
+b7870987c4  621839bbc6  A pressed button is seen, and one that changes the scene blinks while its sound is heard; the pause has its sounds (2026-12-28)
+3716f18e8c  c31acd7d67  Notes of the day: phone, loading bar and F2 panel (2026-12-28)
+2522da8e70  5aea4c948f  Phone: no hover sound with fingers, a loading bar that only goes forward; closed cheat panel off; the F2 panel no longer writes in capitals (2026-12-28)
+a6f58e08c9  834a3f7dc4  Phone: two fingers at once, less work and the page in seven languages (2026-12-27)
+1ce2bd639b  e36bb905f2  iPhone in silent mode: a line under TAP TO PLAY says why there is no sound (2026-12-26)
+50578a0006  b2ad0c9943  List: every picture the game draws re-scaled (2026-12-26)
+153b23b401  e9befc3082  Marketing: no number twice in the page pictures (2026-12-26)
+cc76e6eb27  12de12e229  Last full pass: automatic pause, silence with the page hidden, paddle, gamepads, sharp letters on phones (2026-12-26)
+6df9812444  3e3e9661bb  The match with fingers, gamepads, vibration, wide screens, version 3.01 (2026-12-25 and 26)
+b813743df0  77a936e36d  Last review: Mouse Pointer infotip and docs say the pause shows the pointer too (#LAST-REVIEW1)
+e7b1d99b22  81b3f908af  Pause with Resume and Exit and a countdown, paddles fixed in place, fast ball at a wall, smooth motion; shared tools, fonts, F2 panel, mouse pointer, neutral Mac readme (#PONG-PAUSE1 #RESUME-CD1 #PONG-PADDLE2 #PONG-FASTBALL2 #PONG-SMOOTH1 #SFX-RELEASE1 #TOOLS-FIX24 #FONTS-EVEN1 #CHEAT-CLICK1 #CURSOR-HIDE1 #EDIT-BLACK1)
+d56ce2571b  5992a5f363  itch.io: Last update December 19, 2026 on the page and its copies (#ITCH-UP9)
+803488a640  8013bb010e  itch.io: tonight's builds uploaded in place, no devlog (#ITCH-UP9)
+194915718a  5e0950d213  Arcade Tall 6x11 marked "(Not Used)" (Atlas + Bitmap, same GUIDs; not used in this game); generator keeps that name (#ARCADE-TALL-NOTUSED1)
+7e40428472  04d0e9c938  Bitmap Colored shader compiles in Unity 2019 / 2020: UIGammaToLinear (2022+ only) carried in the shader (#ARCADE-TALL-FONT2)
+b39c287a2c  98ad81a9bc  Arcade Tall 6x11: original arcade bitmap font + its generator Tools/arcade_tall_font.py (#ARCADE-TALL-FONT1)
+447b6ead49  55442c141a  Transform scale audit doc (2026-12-18): pixel-art objects drawn through a scaled Transform, by category, with prefab usage
+23dcd39946  3965788e8e  itch.io: the last v3.0 builds of the day uploaded in place (#ITCH-UP5)
+f4937a0f2d  a7a71cbcc2  UserSettings (this computer's Unity editor preferences) ignored by git, as in every other game (#GIT-USERSETTINGS1)
+c1d79d32cd  bc2b9fcb85  Notes name no other game: generic wording in today's changelogs and docs (#NO-CROSS-NAMES1)
+bd76f4a9f9  01befea308  Web Decompression Fallback on like every game (#WEB-GZIP1); README Marketing section complete (#MARKETING-README1)
+4c9236f1b2  aba2d95296  Web size 960 x 540 like every Osaka Studios game (#WEB-SIZE1); Run In Background on, as in every other game (#PONG-PROJECT2)
+ee59c01d85  e407610148  The Osaka Studios logo keeps its shape (#OSAKA-LOGO-ASPECT1); the application icon is back, SUPER FAST Pong! - Logo 02 with its original GUID (#PONG-ICON1)
+3c80806071  218450f3fa  audit_animators reads transitions that point at a state in another file (#TOOLS-ANIM1)
+e9a9c3c84f  fdb2957c3f  itch.io: the 16:9 builds uploaded, frame 960 x 540, three new 16:9 screenshots, Last update December 18 (#PONG-ITCH4, #PONG-SHOTS2)
+4098ee4fd6  51cd19620b  Docs: screen shape checked, before/after screenshots (#SCREEN-SHAPE1)
+27f0acd543  ab4e256d04  Docs: names of other games out (#XNAME-CLEAN3)
+787dc02e0e  d5639141e9  16:9 picture on every screen, black bars instead of cut sides (#SCREEN-SHAPE1); itch devlog v3.0 (#PONG-DEVLOG1)
+93543d64e4  0cd2705fa9  itch.io: three new screenshots, each with a different score; the two near-identical ones kept as Not Used (#PONG-SHOTS1)
+380b30c307  a98f82ee87  itch.io: v3.0 rebuilt with the Itch Embed template and uploaded again (#PONG-ITCH3)
+11f831f062  8806091b43  Folder meta of WebGLTemplates, made by Unity (#PONG-WEB-EMBED1)
+29cd73643d  87719bd6a5  itch.io: v3.0 uploaded, Last update December 17 (#PONG-ITCH3); Itch Embed web template (#PONG-WEB-EMBED1)
+334a267b99  bb63e9bddd  Compared with the other games: shared audit scripts in Tools/ (#PONG-TOOLS2); dead lighting reference cleared (#PONG-LIGHT1); score font with the shared GUID (#PONG-FONT1)
+aaa85742e3  81936314ef  Goal sound: Marimba Up is the final pick and the default (#PONG-GOAL-SFX2)
+5993853746  3718335759  Softer goal sounds: Soft Chime by default, three more to choose, and a goal volume (#PONG-GOAL-SFX2)
+0d66a898a5  546b838944  Goal sound, Arcade Jingle by default with two more to choose in the settings (#PONG-GOAL-SFX1); the intro "Yooo" fades out with the picture (#OSAKA-INTRO2)
+7667331613  678b762a9b  Revision: fast ball no longer goes through paddles or walls (#PONG-FASTBALL1); diagnostics (#PONG-DIAG1); F2 cheats + settings (#PONG-CHEATS1); intro as in the other games (#OSAKA-INTRO2); scenes 00/01 (#PONG-SCENES1); icons and version hidden (#PONG-HUD-CLEAN1); Not Used (#PONG-NOTUSED1); shared tools (#PONG-TOOLS1)
+c6c58fdfea  c7b97662e5  Icons chosen in the settings (#SOCIAL-ROW1); version 3.0 on the screen (#VERSION-LABEL1); names
+ddcece9ef9  3bec2bf559  Unity 2020.3.27f1 > 2020.3.49f1, the version with the security fix (#UNITY-2020-49)
+95f437e012  c46edd5266  Fonts: five more in the shared set, as "(Not Used)" (#FONTS-SYNC3)
+cbfa8ab0db  06961498b9  Docs: README, a guide to the build tool, marketing, fonts and (Not Used)
+20ce18b35f  69689ea826  Project at the root of the repo; shared fonts (#FONTS-SYNC2); marketing; build tool (#BUILD-ALL11)
+f42558141d  a4c57eb50e  v2.0
+ca3e186b1f  5d652cfa16  Updated Unity
+803dd56ac6  936ff9bb00  Delete .vsconfig
+9ef3cfe6c4  765cc6751f  Removed the v1.0
+d88fbcf38b  d67afbb8dc  Changed the name
+152e174a3e  0ca8adeb27  Updated package managers
+5c8650804b  9b8c7a71ae  1
+75c2159b28  4e96b1d304  1
+2d346d1761  3d59dabb53  1
+f15fd633a1  7bc0e081fe  1
+4d6f5d4efa  30c8e9eab3  1
+55ef1f3310  e82cfe5b59  1
+c4ff3f3447  bac4fa3760  1
+250eab8e82  175bd5cc48  4
+70145e3b19  912979974c  Initial commit
